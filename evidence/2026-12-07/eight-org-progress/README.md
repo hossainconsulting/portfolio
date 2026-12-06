@@ -27,3 +27,18 @@ The current chat supplied the baseline evidence for the latter seven orgs; SunRi
 - git diff --check: passed before commit.
 
 Initial Wrangler whoami failed because saved OAuth had expired. Hemayet reports completing local Wrangler login; authenticated target and deployment still require verification. Release result and live checks will be recorded after execution. Chat, model, webhook and Salesforce functional behavior are outside this content-only release.
+
+## Release completed
+
+Hemayet reported completing Wrangler login. With process-local NODE_USE_SYSTEM_CA=1, whoami and deployments list succeeded for the existing portfolio Worker account. A prior certificate mismatch was resolved by using Windows trusted roots; TLS verification remained enabled. No credentials copied.
+
+Portfolio PR #44 was mergeable/CLEAN with no checks listed and merged normally under Hemayet's explicit update-and-deploy authorization. Release source: 7af0c34cbfe462fd882013ac16131eb3807e2794, clean detached checkout of main.
+
+Wrangler deploy exited 0. Only /index.html was a new/modified static asset; Worker bundle also uploaded. Version: 2e3d6725-a3ec-48c9-a59b-6784ab2aabcd. Wrangler reports no targets for disabled workers.dev/preview URLs; the established custom domain was checked separately.
+
+Live browser verification at https://portfolio.hossainconsulting.com/: all eight org summaries contain December 2026 dates; statuses are SunRise In progress, Meridian Field Services Pilot started, Coastline Provisioned, and the other five Baseline inspected. Hossain Consulting anchor and desktop card rendering visually verified. Local mobile check described above passed. No chat conversation, model call, webhook, Salesforce activation or ingestion was tested.
+
+Release PR: https://github.com/hossainconsulting/portfolio/pull/44
+Release commit: https://github.com/hossainconsulting/portfolio/commit/7af0c34cbfe462fd882013ac16131eb3807e2794
+
+Dependency advisories and skipped private prompt comparison remain as recorded. This release changes public progress copy, not underlying project completion or operational readiness.
