@@ -30,6 +30,8 @@ He is still describing further plans and will ask more questions.
 
 His portfolio lists 10 domains (forward deployed engineer is one of them). He is still enumerating plans and will ask more questions.
 
+He is practicing across the 10 portfolio domains on a website using "BM editor FDE Dave" (his term for the forward deployed engineer editor/workspace). He is still listing plans and will ask more questions.
+
 ---
 
 Agents: treat this file as standing context for the portfolio workspace. Append dated updates; do not replace prior sections. Do not treat planned work as shipped.

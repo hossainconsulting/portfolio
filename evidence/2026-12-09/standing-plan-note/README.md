@@ -12,6 +12,7 @@ Changes made:
 - Created `docs/standing-notes/hossain-plans.md` with the paperclip CEO dashboard five-AI / job-readiness plan.
 - Appended the forward deployed engineer portfolio plan.
 - Appended that the portfolio lists 10 domains (forward deployed engineer is one of them) and that further plans are still being enumerated.
+- Appended practice across the 10 portfolio domains on a website using "BM editor FDE Dave" (his term for the forward deployed engineer editor/workspace).
 
 Validation procedure/command:
 - Reviewed note content for secrets and for plan-vs-shipped wording.
