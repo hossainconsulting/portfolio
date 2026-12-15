@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coppergum Plumbing — Salesforce demo — Hemayet Hossain</title>
+<meta name="description" content="Fictional Marrickville plumber. A Salesforce lead-to-job sample with Flow, validation rules and Apex tests. Demo project, not a client.">
+<link rel="canonical" href="https://portfolio.hossainconsulting.com/demos/coppergum-plumbing/">
+<link rel="stylesheet" href="/demos/demos.css">
+<script src="/site-tracking.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="banner">Demo project / fictional client: built for portfolio demonstration</p>
+    <div class="eyebrow">Salesforce · Fictional plumber · Marrickville, NSW</div>
+    <h1>Coppergum Plumbing</h1>
+    <p class="sub">Enquiries arrive by phone, a website form and SMS, then sit in a shared inbox. Quotes go out. Nobody has a reliable next action. I built a lead-to-job sample that gives each open enquiry an owner and a due time, and creates an internal task rather than texting the household.</p>
+    <div class="links">
+      <a href="/demos/">All demos</a>
+      <a href="/">Portfolio</a>
+      <a href="#sample">Inspect the sample</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>The challenge</h2>
+    <p>Coppergum is an invented three-person plumbing business. The owner sells the work, two plumbers do it, and the “system” is a shared inbox plus a paper job book. Three failures show up every week.</p>
+    <ul>
+      <li>A new enquiry has no owner, so each person assumes the other called back.</li>
+      <li>A quote can be marked open with no dollar amount on it.</li>
+      <li>A reminder that emails or texts the household is a commercial message. It needs consent, the business name and a working unsubscribe. This demo does not send one.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>What was built</h2>
+    <p>A Salesforce DX sample in this repository. It is source a reviewer can read. I did not deploy it to an org while preparing this page.</p>
+    <ul>
+      <li><strong>Object.</strong> <code>CG_Enquiry__c</code>, private sharing, activities on so tasks can hang off the record. Auto-number <code>CG-0001</code>.</li>
+      <li><strong>Pipeline fields.</strong> Stage (New, Follow-up, Quote open, Booked, Closed won, Closed lost), trade, suburb, a due datetime for each open stage, and a sent flag per reminder type. “Sent” here means an internal task was created.</li>
+      <li><strong>Consent fields, unused by the sender.</strong> Marketing consent defaults to false and cannot be ticked without a timestamp. The Apex class never reads them, because it never messages the customer. They are there so a later, separately approved message cannot be switched on without a place to record consent.</li>
+      <li><strong>Validation.</strong> External key must start with <code>DEMO-</code> and must be unique. Quote open requires an amount greater than zero.</li>
+      <li><strong>Flow, draft.</strong> <code>CG_Set_New_Due</code> is status Draft. If it were activated, a blank new-enquiry due time would become four hours after create. That is a raw offset. It does not skip evenings, weekends or NSW public holidays.</li>
+      <li><strong>Apex.</strong> <code>CG_ReminderService</code> is an invocable method. For a due, unpaused, open <code>DEMO-</code> enquiry it inserts one Task for the current record owner, then sets the matching flag. A second call does not add another task. More than 100 ids is rejected. The task insert and the flag update share a savepoint.</li>
+      <li><strong>Not built.</strong> No scheduled Apex, no email alert, no SMS, no callout, no community, no real household data.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>How a reminder moves</h2>
+    <ol class="flow" aria-label="Coppergum enquiry flow">
+      <li><strong>1. Capture</strong><span>A synthetic enquiry is stored with a DEMO- key, a stage and a suburb. A real key is rejected.</span></li>
+      <li><strong>2. Due time</strong><span>The office sets New, Follow-up or Quote due. The draft Flow can fill a blank new-enquiry due time, and it stays draft.</span></li>
+      <li><strong>3. Evaluate</strong><span>An operator runs the invocable method on at most 100 ids. Nothing polls Salesforce on a timer in this sample.</span></li>
+      <li><strong>4. Internal task</strong><span>The owner gets a task titled “[DEMO Coppergum] …”. The description says it is not a customer message.</span></li>
+      <li><strong>5. Stop</strong><span>Paused, Booked, Closed won and Closed lost create nothing new. An existing task is left for a person to close.</span></li>
+    </ol>
+    <figure class="figure">
+      <svg viewBox="0 0 760 196" role="img" aria-labelledby="cg-board-title">
+        <title id="cg-board-title">Illustrated Salesforce-style board with three synthetic Coppergum enquiries. Not a product screenshot.</title>
+        <rect x="0" y="0" width="760" height="196" rx="8" fill="var(--sunk)"/>
+        <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+          <text x="16" y="28" fill="var(--ink-3)" font-size="12" font-weight="700">OPEN DEMO ENQUIRIES · ILLUSTRATION</text>
+          <rect x="16" y="44" width="236" height="136" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+          <text x="28" y="68" fill="var(--key)" font-size="13" font-weight="700">New</text>
+          <rect x="28" y="80" width="212" height="64" rx="4" fill="var(--paper)" stroke="var(--rule)"/>
+          <text x="40" y="102" fill="var(--ink)" font-size="13" font-weight="700">DEMO-1042</text>
+          <text x="40" y="122" fill="var(--ink-2)" font-size="12">Hot water · Marrickville</text>
+          <rect x="264" y="44" width="236" height="136" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+          <text x="276" y="68" fill="var(--key)" font-size="13" font-weight="700">Follow-up</text>
+          <rect x="276" y="80" width="212" height="64" rx="4" fill="var(--paper)" stroke="var(--rule)"/>
+          <text x="288" y="102" fill="var(--ink)" font-size="13" font-weight="700">DEMO-1048</text>
+          <text x="288" y="122" fill="var(--ink-2)" font-size="12">Blocked drain · Dulwich Hill</text>
+          <rect x="512" y="44" width="232" height="136" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+          <text x="524" y="68" fill="var(--key)" font-size="13" font-weight="700">Quote open</text>
+          <rect x="524" y="80" width="208" height="78" rx="4" fill="var(--paper)" stroke="var(--rule)"/>
+          <text x="536" y="102" fill="var(--ink)" font-size="13" font-weight="700">DEMO-1051</text>
+          <text x="536" y="122" fill="var(--ink-2)" font-size="12">Leak · $640 AUD</text>
+          <text x="536" y="142" fill="var(--ink-3)" font-size="11">Amount required by validation</text>
+        </g>
+      </svg>
+    </figure>
+    <p class="note">Illustration of the list the sample is aimed at. Not a screenshot from a Salesforce org, and not a measured caseload.</p>
+  </section>
+  <section>
+    <h2>Tech used</h2>
+    <p>Salesforce custom object, restricted picklists, validation rules, a draft record-triggered Flow, Apex with <code>with sharing</code> and user-mode DML, and an Apex test class. Currency is the org currency; the page talks about the amount as AUD because that is the business. Due times are datetime instants compared with <code>System.now()</code>. Australia/Sydney business hours are not encoded.</p>
+  </section>
+  <section>
+    <h2>Results</h2>
+    <p>The table is the behaviour the test class asserts. <span class="tag">Source design</span> I did not run these tests in a Salesforce org for this page, so I am not publishing a pass count for this package.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Coppergum sample behaviour">
+      <table>
+        <thead>
+          <tr><th scope="col">Design target</th><th scope="col">What the sample does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>One owner task when the due instant has passed</td><td>New, Follow-up and Quote open each create one Task. A second call adds none.</td></tr>
+          <tr><td>No task before the due time, or when work has stopped</td><td>Future due times, the paused flag, Booked, Closed won and Closed lost create nothing.</td></tr>
+          <tr><td>A changed due time is honoured until it fires</td><td>Moving the due time into the future prevents the task. After the flag is set, this sample does not create a second task of that type.</td></tr>
+          <tr><td>Bad data does not enter</td><td>Validation rejects a non-DEMO key, a duplicate key, a quote with no positive amount, and consent ticked without a timestamp.</td></tr>
+          <tr><td>A bounded run</td><td>100 due enquiries produce 100 tasks. 101 ids throws before the query. An outer rollback removes the task and clears the flag.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A separate private Developer Edition rehearsal of an internal-task reminder reported 11 passing tests on 8 December 2026. It used synthetic records and sent nothing to a customer. It is not Coppergum, and its org id is not published here. A private-record and unpermissioned-user test from that rehearsal is not repeated in this smaller public class. On a real engagement I would add that permission test back.</p>
+  </section>
+  <section>
+    <h2>On a real engagement</h2>
+    <ol>
+      <li>Sit with the owner and write the stages in their words, including who owns a new enquiry after 5pm.</li>
+      <li>Decide whether the reminder is an internal task or a message to the household. A household email or SMS needs express or a carefully documented basis for consent, the business name and contact details, and an unsubscribe that is actioned within five business days (Spam Act 2003). I would not turn that on from this sample.</li>
+      <li>Agree an Australia/Sydney clock and which NSW public holidays pause it, then test a weekend, a Monday holiday and both daylight-saving changes.</li>
+      <li>Deploy to a sandbox, run <code>CG_ReminderServiceTest</code>, then a short UAT script with <code>DEMO-</code> records only.</li>
+      <li>Add a permission set, keep sharing private, and prove one plumber cannot read another’s household enquiry.</li>
+      <li>Hand over a one-page runbook: how a task is created, what to do when the method throws, and a written decision before any scheduler is switched on.</li>
+    </ol>
+  </section>
+  <section id="sample">
+    <h2>Inspect the sample</h2>
+    <ul class="files">
+      <li><a href="/demos/artifacts/coppergum-plumbing/README.md">README and the dry-run command</a></li>
+      <li><a href="/demos/artifacts/coppergum-plumbing/force-app/main/default/classes/CG_ReminderService.cls">CG_ReminderService.cls</a></li>
+      <li><a href="/demos/artifacts/coppergum-plumbing/force-app/main/default/classes/CG_ReminderServiceTest.cls">CG_ReminderServiceTest.cls</a></li>
+      <li><a href="/demos/artifacts/coppergum-plumbing/force-app/main/default/flows/CG_Set_New_Due.flow-meta.xml">Draft Flow</a></li>
+      <li><a href="/demos/artifacts/coppergum-plumbing/force-app/main/default/objects/CG_Enquiry__c/CG_Enquiry__c.object-meta.xml">Custom object</a></li>
+      <li><a href="/demos/artifacts/coppergum-plumbing/sfdx-project.json">sfdx-project.json</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="banner">Demo project / fictional client: built for portfolio demonstration</p>
+    Hemayet Hossain · Sydney · <a href="/demos/">All demos</a> · <a href="/">Portfolio</a>
+  </div>
+</footer>
+</body>
+</html>

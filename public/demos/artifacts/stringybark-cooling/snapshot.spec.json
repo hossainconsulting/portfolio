@@ -1,0 +1,59 @@
+{
+  "specimen": "portfolio-demo",
+  "label": "Demo project / fictional client: built for portfolio demonstration",
+  "snapshot_name": "Stringybark Cooling — home services starter",
+  "imported": false,
+  "sub_account_created": false,
+  "business": {
+    "name": "Stringybark Cooling",
+    "status": "fictional",
+    "place": "Blacktown, NSW, Australia",
+    "trade": "Air conditioning quote visits",
+    "hours": "Monday to Friday 08:00–17:00 Australia/Sydney",
+    "abn": "Not invented. A live snapshot would use the client's own ABN."
+  },
+  "pipeline": {
+    "name": "Quote visit",
+    "stages": ["New missed call", "Booking link sent", "Visit booked", "Quote given", "Job booked", "Job done", "Lost"]
+  },
+  "calendar": {
+    "name": "Quote visit",
+    "duration_minutes": 60,
+    "timezone": "Australia/Sydney",
+    "windows": "Mon–Fri 08:00–17:00",
+    "service_area": "Blacktown and neighbouring suburbs named in discovery, not all of Sydney",
+    "live_embed": false
+  },
+  "custom_fields": [
+    { "name": "marketing_consent", "type": "checkbox", "default": false },
+    { "name": "review_consent", "type": "checkbox", "default": false },
+    { "name": "consent_captured_at", "type": "datetime" },
+    { "name": "job_completed_at", "type": "datetime" },
+    { "name": "stop_requested", "type": "checkbox", "default": false }
+  ],
+  "workflows": [
+    {
+      "name": "Missed-call text-back",
+      "status": "specification-only",
+      "trigger": "Inbound call missed during business hours, or after hours with the office closed",
+      "sends": "One SMS. No second marketing drip from this workflow.",
+      "suppress_if": ["stop_requested is true", "the number is on the account suppression list"],
+      "message_file": "messages/missed-call.txt"
+    },
+    {
+      "name": "Review request",
+      "status": "specification-only",
+      "trigger": "Stage becomes Job done AND review_consent is true AND job_completed_at is set AND stop_requested is false",
+      "delay": "Next business day 11:00 Australia/Sydney. Skip Saturday, Sunday and NSW public holidays.",
+      "message_file": "messages/review-request.txt",
+      "not_triggered_by": "A missed call alone"
+    }
+  ],
+  "compliance": [
+    "Identify Stringybark Cooling and Blacktown in every SMS.",
+    "STOP is honoured and suppresses later commercial messages.",
+    "Do not text a purchased list. This snapshot has no list import.",
+    "Spam Act 2003 consent rules apply to commercial electronic messages. A real engagement gets the message classification checked before the workflow is switched on.",
+    "Keep the home address only as long as the quote or job needs it. Do not put it in a review request."
+  ]
+}

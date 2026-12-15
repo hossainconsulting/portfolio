@@ -1,0 +1,21 @@
+{
+  "specimen": "portfolio-demo",
+  "label": "Demo project / fictional client: built for portfolio demonstration",
+  "property": "lead_score",
+  "starts_at": 0,
+  "rule": "Add points only when marketing_consent is true. A person who asked to be phoned about an appointment is not automatically on a newsletter.",
+  "events": [
+    { "event": "Completed the new-patient form with consent ticked", "points": 10 },
+    { "event": "Named a service interest", "points": 5 },
+    { "event": "Suburb is in the inner west service area used for this demo (Leichhardt, Lilyfield, Haberfield, Annandale)", "points": 5 },
+    { "event": "Booked an intro", "points": 30 },
+    { "event": "Attended the intro", "points": 20 },
+    { "event": "Consent withdrawn or missing", "points": 0, "effect": "Set lead_score to 0 and suppress marketing workflows" }
+  ],
+  "bands": [
+    { "name": "Reception only", "min": 0, "max": 9, "action": "Internal task for the front desk. No marketing email." },
+    { "name": "Consented enquiry", "min": 10, "max": 29, "action": "One plain confirmation of what they asked for, then a single follow-up if they have not booked." },
+    { "name": "Ready to book", "min": 30, "max": 100, "action": "Stop the nurture. The booking is the point." }
+  ],
+  "not_a_measured_result": "These points are a design. They are not scores from a live portal."
+}

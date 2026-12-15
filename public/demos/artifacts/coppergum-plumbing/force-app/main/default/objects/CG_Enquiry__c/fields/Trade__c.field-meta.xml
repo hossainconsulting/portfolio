@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Trade__c</fullName>
+    <label>Trade</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Blocked drain</fullName><default>false</default><label>Blocked drain</label></value>
+            <value><fullName>Hot water</fullName><default>false</default><label>Hot water</label></value>
+            <value><fullName>Leak</fullName><default>false</default><label>Leak</label></value>
+            <value><fullName>Gas</fullName><default>false</default><label>Gas</label></value>
+            <value><fullName>Other</fullName><default>false</default><label>Other</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

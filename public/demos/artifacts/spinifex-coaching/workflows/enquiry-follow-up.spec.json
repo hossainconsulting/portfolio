@@ -1,0 +1,56 @@
+{
+  "specimen": "portfolio-demo",
+  "label": "Demo project / fictional client: built for portfolio demonstration",
+  "name": "DEMO - Enquiry follow-up - NOT READY",
+  "status": "specification-only",
+  "switch": "off",
+  "activated": false,
+  "test_run": false,
+  "platform": "PipeLeads CRM inside ScalePlus",
+  "trigger": {
+    "event": "Deal created",
+    "pipeline": "Coaching enquiry",
+    "note": "One reminder per new enquiry record, including when the person already exists. A contact-level 'latest deal' condition is not enough when two enquiries are open."
+  },
+  "steps": [
+    {
+      "id": "dedupe",
+      "do": "If this enquiry id already has an owner reminder, stop."
+    },
+    {
+      "id": "wait",
+      "do": "Wait until the next business morning, 10:00 Australia/Sydney, skipping weekends and NSW public holidays.",
+      "vendor_gap": "Inspected PipeLeads wait controls offered minutes, hours and days only. They did not expose an NSW holiday calendar. Do not pretend the native wait step does this. Either the client accepts a signed 'one calendar day later' approximation, or the due instant is calculated outside PipeLeads and the CRM only sends when that instant is reached and the stage is still open."
+    },
+    {
+      "id": "recheck",
+      "do": "Read the deal again by its own id. If stage is Won, Lost, or Discovery booked, or the record is paused, create nothing."
+    },
+    {
+      "id": "owner_reminder",
+      "channel": "email and in-app notification to the record owner",
+      "not_to": "the enquirer",
+      "body": "New Spinifex enquiry {{external_key}} ({{trade}}, {{suburb}}) is still at New enquiry. This note is for you, not for them."
+    },
+    {
+      "id": "customer_branch",
+      "when": "marketing_consent is true AND consent timestamp is set AND they have not unsubscribed",
+      "else": "Stop. DEMO-01 in the sample pipeline never receives a customer email.",
+      "message": {
+        "from_identity": "Spinifex Practice Coaching, Sydney NSW. ABN to be added on a real engagement; none is invented here.",
+        "subject": "Still happy to look at the follow-up gap in your trade business?",
+        "unsubscribe": "One click, actioned within five business days.",
+        "sent": false
+      }
+    }
+  ],
+  "failure": {
+    "email_to_owner": "One retry after 60 minutes, then stop and leave the in-app notification in place.",
+    "unknown_holiday_year": "Do not send. Flag the year for a human to extend the NSW public-holiday list."
+  },
+  "compliance": [
+    "Spam Act 2003: consent, identification, functional unsubscribe on any commercial electronic message to the enquirer.",
+    "The owner reminder is an internal operational message about a record the business already holds.",
+    "Privacy: collect name, email, trade and suburb for the enquiry they submitted. Do not add a list of their customers."
+  ]
+}

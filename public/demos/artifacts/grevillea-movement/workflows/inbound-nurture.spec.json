@@ -1,0 +1,44 @@
+{
+  "specimen": "portfolio-demo",
+  "label": "Demo project / fictional client: built for portfolio demonstration",
+  "name": "Inbound enquiry — consent gate",
+  "status": "specification-only",
+  "activated": false,
+  "enrolment": "Contact is created from the new-patient form specimen",
+  "steps": [
+    { "id": 1, "action": "Set lifecycle_stage to Lead and open a deal on New patient enquiry / New enquiry" },
+    { "id": 2, "action": "Create an internal task for reception: call back about the appointment request. This task is not a commercial electronic message." },
+    {
+      "id": 3,
+      "action": "Branch on marketing_consent",
+      "if_false": "Stop. Do not enrol in email. Do not raise lead_score.",
+      "if_true": "Require consent_captured_at. Then allow the two emails below."
+    },
+    {
+      "id": 4,
+      "action": "Email A, immediately, only with consent",
+      "subject": "We have your Leichhardt physio enquiry",
+      "requirements": [
+        "Sender identified as Grevillea Movement Clinic, Leichhardt NSW",
+        "What they asked for, in plain words",
+        "A working unsubscribe",
+        "No health advice and no reference to a diagnosis"
+      ]
+    },
+    {
+      "id": 5,
+      "delay": "2 business days, Australia/Sydney, skipping Saturday, Sunday and NSW public holidays",
+      "action": "Email B only if still unbooked, consent still true, and they have not unsubscribed",
+      "subject": "Still want an intro appointment?"
+    }
+  ],
+  "spam_act_notes": [
+    "Commercial electronic messages need consent, identification and a functional unsubscribe (Spam Act 2003).",
+    "A message that only confirms an appointment they already booked is treated here as a service message about that booking, still identified and still not used as a reason to add them to a newsletter.",
+    "Unsubscribe action is specified as within five business days. This specimen does not implement the suppression list because it is not connected to a portal."
+  ],
+  "privacy_notes": [
+    "Collection notice at the form: what is collected, why, and that clinical notes are not stored in this tool.",
+    "Health information is sensitive. This marketing record is limited to enquiry type, suburb, preferred time, service interest and consent."
+  ]
+}

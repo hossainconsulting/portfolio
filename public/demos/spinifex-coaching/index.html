@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinifex Practice Coaching — ScalePlus demo — Hemayet Hossain</title>
+<meta name="description" content="Fictional Sydney coach. A ScalePlus and PipeLeads enquiry follow-up spec. Demo project, not a client. Workflow left off.">
+<link rel="canonical" href="https://portfolio.hossainconsulting.com/demos/spinifex-coaching/">
+<link rel="stylesheet" href="/demos/demos.css">
+<script src="/site-tracking.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="banner">Demo project / fictional client: built for portfolio demonstration</p>
+    <div class="eyebrow">ScalePlus · PipeLeads CRM · Fictional coach · Sydney</div>
+    <h1>Spinifex Practice Coaching</h1>
+    <p class="sub">A coach who works with electricians, plumbers and other trade owners loses enquiries between the first email and the discovery call. The follow-up should hit the coach’s own inbox the next business morning. The enquirer is emailed only when they actually asked for that.</p>
+    <div class="links">
+      <a href="/demos/">All demos</a>
+      <a href="/">Portfolio</a>
+      <a href="#sample">Inspect the spec</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>The challenge</h2>
+    <ul>
+      <li>One person is the business. If the enquiry arrives on a Friday afternoon, Monday is when it gets a reply, and only if it is still visible.</li>
+      <li>Two open enquiries for the same person must not collapse into “the latest deal”, or the older one never gets a reminder.</li>
+      <li>A workflow that emails the contact because that button was nearest will breach the brief, and may breach the Spam Act if there is no consent.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>What was built</h2>
+    <p>A pipeline file and a workflow specification for PipeLeads, the CRM inside ScalePlus (Scale.gg). The spec is named the way I would name a draft in the builder: “DEMO - Enquiry follow-up - NOT READY”. Status is off. It was not saved into a workspace for this page.</p>
+    <p>I have used a private PipeLeads workspace for a rehearsal, on 29 October 2026. That draft was left off and sent nothing. This page does not republish that workspace. It does keep the limits that rehearsal actually found:</p>
+    <ul>
+      <li>The wait control offered minutes, hours and days. It did not offer an NSW public-holiday calendar. This spec refuses to pretend otherwise.</li>
+      <li>The email “send to” choice includes the contact on the record and the record owner. The internal reminder targets the owner.</li>
+      <li>A customer email is a separate branch, and only when marketing consent and a timestamp are both set.</li>
+      <li>Connecting a sender is its own setup. This spec does not assume a sender is connected.</li>
+    </ul>
+    <p>Sample records are <code>DEMO-01</code> (electrician, Randwick, consent false) and <code>DEMO-02</code> (plumber, Parramatta, consent true). No person’s name is stored in the sample.</p>
+  </section>
+  <section>
+    <h2>How the follow-up is specified</h2>
+    <ol class="flow" aria-label="Spinifex follow-up flow">
+      <li><strong>1. Deal created</strong><span>Trigger on the Coaching enquiry pipeline, one run per enquiry id.</span></li>
+      <li><strong>2. Dedupe</strong><span>If this enquiry id already has an owner reminder, stop.</span></li>
+      <li><strong>3. Next business morning</strong><span>10:00 Australia/Sydney, skipping weekends and NSW public holidays. The native wait step cannot do that on its own. The spec says so, and leaves the due instant to a tested calculator or to a signed “one calendar day” approximation.</span></li>
+      <li><strong>4. Read the deal again</strong><span>Won, Lost, Discovery booked, or paused: create nothing. A stale “latest deal” flag is not accepted.</span></li>
+      <li><strong>5. Owner, then maybe the enquirer</strong><span>In-app note and owner email always (internal). Customer email only for DEMO-02’s consent shape, with the business name and an unsubscribe. DEMO-01 gets nothing outward.</span></li>
+    </ol>
+    <figure class="figure">
+      <svg viewBox="0 0 760 200" role="img" aria-labelledby="sp-title">
+        <title id="sp-title">Illustrated split between an owner reminder and a consented customer email.</title>
+        <rect width="760" height="200" rx="8" fill="var(--sunk)"/>
+        <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+          <text x="16" y="28" fill="var(--ink-3)" font-size="12" font-weight="700">WORKFLOW SPEC · SWITCH OFF · NOT A LIVE BUILDER</text>
+          <rect x="16" y="46" width="356" height="136" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+          <text x="28" y="72" fill="var(--key)" font-size="13" font-weight="700">DEMO-01 · consent off</text>
+          <text x="28" y="98" fill="var(--ink)" font-size="14">Owner reminder only</text>
+          <text x="28" y="122" fill="var(--ink-2)" font-size="13">Electrician · Randwick</text>
+          <text x="28" y="146" fill="var(--ink-2)" font-size="13">No email to the enquirer</text>
+          <rect x="388" y="46" width="356" height="136" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+          <text x="400" y="72" fill="var(--key)" font-size="13" font-weight="700">DEMO-02 · consent on</text>
+          <text x="400" y="98" fill="var(--ink)" font-size="14">Owner reminder, then one email</text>
+          <text x="400" y="122" fill="var(--ink-2)" font-size="13">Plumber · Parramatta</text>
+          <text x="400" y="146" fill="var(--ink-2)" font-size="13">Unsubscribe specified, not sent</text>
+        </g>
+      </svg>
+    </figure>
+    <p class="note">Illustration of the branch. Not a screenshot of Scale.gg or PipeLeads.</p>
+  </section>
+  <section>
+    <h2>Tech used</h2>
+    <p>ScalePlus as the suite, PipeLeads as the CRM. Pipeline stages: New enquiry, Discovery booked, Proposal, Won, Lost, Nurture. The workflow file records a vendor gap instead of papering over it. An external due-time calculation, if the client wants true NSW business days, would keep its own holiday list from the NSW public-holiday calendar and would refuse to send when the covered year runs out. That calculator is not built in this repository.</p>
+  </section>
+  <section>
+    <h2>Results</h2>
+    <p><span class="tag">Specified, not run</span> Nothing was enrolled, waited, emailed or notified for this page.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Spinifex specified outcomes">
+      <table>
+        <thead>
+          <tr><th scope="col">Design target</th><th scope="col">State of this demo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Every new enquiry reminds the coach once</td><td>Written into the spec as owner email plus in-app notification, deduped by enquiry id. Not executed.</td></tr>
+          <tr><td>No customer email without consent</td><td>DEMO-01 is the negative case in the sample file. The branch stops.</td></tr>
+          <tr><td>Holidays are not silently ignored</td><td>The spec documents that native wait cannot skip NSW public holidays, and blocks a claim that it can.</td></tr>
+          <tr><td>A failed owner email does not spam</td><td>One retry after 60 minutes, then stop. The in-app note remains. Not tested against a sender, because no sender is connected.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section>
+    <h2>On a real engagement</h2>
+    <ol>
+      <li>Confirm the enquiry is a deal, and that each open enquiry has a stable id the workflow can re-read. I would not activate on a contact-level “latest deal” condition.</li>
+      <li>Choose, in writing, either a one-calendar-day wait the client accepts or a tested Australia/Sydney business-day calculator. Show a weekend, a Monday public holiday, and both daylight-saving dates.</li>
+      <li>Prove the owner email does not queue a message to the enquirer. Use synthetic records.</li>
+      <li>Put the coach’s legal name, suburb and a real unsubscribe on any customer email. Do not invent an ABN. Use theirs.</li>
+      <li>Leave the workflow off until those checks have been seen. The private rehearsal stayed off for the same reason.</li>
+    </ol>
+  </section>
+  <section id="sample">
+    <h2>Inspect the spec</h2>
+    <ul class="files">
+      <li><a href="/demos/artifacts/spinifex-coaching/README.md">README</a></li>
+      <li><a href="/demos/artifacts/spinifex-coaching/pipelines/coaching-enquiry.json">Pipeline and sample records</a></li>
+      <li><a href="/demos/artifacts/spinifex-coaching/workflows/enquiry-follow-up.spec.json">Workflow spec, switch off</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="banner">Demo project / fictional client: built for portfolio demonstration</p>
+    Hemayet Hossain · Sydney · <a href="/demos/">All demos</a> · <a href="/">Portfolio</a>
+  </div>
+</footer>
+</body>
+</html>
