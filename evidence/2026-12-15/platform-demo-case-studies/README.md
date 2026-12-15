@@ -37,4 +37,6 @@ Private `hossainconsulting/agency-dev` (branch `codex/delivery-readiness-2026-12
 
 ## Related
 
-Pull request for `cursor/platform-demo-case-studies-ee10`. Not merged. Not deployed.
+Pull request: https://github.com/hossainconsulting/portfolio/pull/50
+Case-study commit: https://github.com/hossainconsulting/portfolio/commit/96ffe811deaa2c971730f73a8a656827204ae71f
+Not merged. Not deployed. Screenshot files are linked from the pull request for people who can open this agent’s files. They are not committed into the repository.
