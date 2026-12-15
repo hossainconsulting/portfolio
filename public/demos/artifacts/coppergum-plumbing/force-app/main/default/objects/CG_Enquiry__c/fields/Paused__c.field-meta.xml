@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Paused__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>When true, the reminder sample creates no new Task.</description>
+    <label>Paused</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

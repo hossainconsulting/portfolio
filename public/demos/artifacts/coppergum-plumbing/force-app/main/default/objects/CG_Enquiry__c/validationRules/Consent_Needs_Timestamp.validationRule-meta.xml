@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Consent_Needs_Timestamp</fullName>
+    <active>true</active>
+    <description>Marketing consent cannot be ticked without a time. The reminder class still does not message anyone.</description>
+    <errorConditionFormula>AND(Marketing_Consent__c, ISBLANK(Consent_Captured_At__c))</errorConditionFormula>
+    <errorDisplayField>Consent_Captured_At__c</errorDisplayField>
+    <errorMessage>Record when express consent was captured. Leave consent unticked if you do not have it.</errorMessage>
+</ValidationRule>

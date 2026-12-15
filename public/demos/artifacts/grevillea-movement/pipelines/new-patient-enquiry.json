@@ -1,0 +1,41 @@
+{
+  "specimen": "portfolio-demo",
+  "label": "Demo project / fictional client: built for portfolio demonstration",
+  "client": "Grevillea Movement Clinic",
+  "client_status": "fictional",
+  "place": "Leichhardt, NSW, Australia",
+  "tool": "HubSpot CRM",
+  "imported_to_a_portal": false,
+  "pipeline": {
+    "name": "New patient enquiry",
+    "object": "deal",
+    "currency": "AUD",
+    "stages": [
+      { "name": "New enquiry", "display_order": 0, "meaning": "Form or phone note logged. No marketing email yet." },
+      { "name": "Qualified", "display_order": 1, "meaning": "Reception confirmed it is a booking request, not a clinical record." },
+      { "name": "Intro booked", "display_order": 2, "meaning": "An intro appointment time is held. Confirmation is a service message about that booking." },
+      { "name": "Attended", "display_order": 3, "meaning": "They came in. Outcome notes stay in the clinical system, not here." },
+      { "name": "Nurture — consent only", "display_order": 4, "meaning": "Occasional clinic news. Requires marketing_consent." },
+      { "name": "Closed", "display_order": 5, "meaning": "No further action. Consent withdrawal is recorded, not deleted from the audit of the request." }
+    ]
+  },
+  "properties": [
+    { "name": "enquiry_type", "type": "enumeration", "options": ["New patient", "Returning patient", "Referrer"] },
+    { "name": "suburb", "type": "string", "note": "Suburb only. No street address in the marketing record for this demo." },
+    { "name": "preferred_time", "type": "enumeration", "options": ["Morning", "Afternoon", "Either"] },
+    { "name": "service_interest", "type": "enumeration", "options": ["Physiotherapy", "Exercise class", "Not sure"] },
+    { "name": "marketing_consent", "type": "bool", "default": false },
+    { "name": "consent_captured_at", "type": "datetime" },
+    { "name": "consent_source", "type": "string", "note": "Where the unticked checkbox was completed, such as the website form." },
+    { "name": "lead_score", "type": "number", "note": "See lead-score.json. Score does not increase without consent." },
+    { "name": "lifecycle_stage", "type": "enumeration", "options": ["Subscriber", "Lead", "Opportunity", "Customer"] }
+  ],
+  "excluded_on_purpose": [
+    "diagnosis",
+    "treatment notes",
+    "Medicare number",
+    "health fund number",
+    "date of birth",
+    "clinical attachments"
+  ]
+}

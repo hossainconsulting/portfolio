@@ -49,6 +49,7 @@ a Worker endpoint for the proposed CONCIERGE widget. There is no frontend
 build step; the Worker uses the Anthropic SDK.
 
 - `public/index.html` — portfolio homepage.
+- [public/demos](public/demos) — five fictional platform case studies and the files behind them. A Git commit does not publish them; deployment stays the manual Wrangler step below.
 - [public/links.html](public/links.html) — `/links` website, evidence and social-profile hub; Wrangler also redirects `/links/` and `/links.html` to `/links`.
 - [public/writing](public/writing) — standalone articles and local images; each article carries its own inline styles.
 - [public/service-agent-patterns.html](public/service-agent-patterns.html) — service-agent pattern library, linked from the Meridian Appliance Care card at `/service-agent-patterns`; live routing awaits release verification.
@@ -202,6 +203,19 @@ The Salesforce projects presented here are simulations, not client work.
 SunRise Solar Solutions, Meridian Field Services, TradeLink Group,
 Meridian Appliance Care, Coastline Retail Group, Ironbark Industrial
 Supply and Kurrajong Energy are fictional companies.
+
+The platform demos at [public/demos](public/demos) are a separate set of
+fictional businesses, one per offered platform: Coppergum Plumbing
+(Salesforce), Grevillea Movement Clinic (HubSpot), Spinifex Practice
+Coaching (ScalePlus / PipeLeads), Stringybark Cooling (GoHighLevel) and
+Sheoak Ledger (ClickFunnels). Each page is labelled “Demo project /
+fictional client: built for portfolio demonstration”. Sample metadata,
+workflow specs and funnel copy live under `public/demos/artifacts/`.
+Figures on those pages are design targets or simulated illustrations.
+The Coppergum Apex sample was not deployed or test-run for the page.
+A private Developer Edition rehearsal of a similar internal-task pattern
+reported 11 passing tests on 8 December 2026; that rehearsal is not the
+public Coppergum package and is not republished here.
 
 Home Services AI is a self-directed AI engineering project.
 In-progress and queued work must not be presented as completed delivery.

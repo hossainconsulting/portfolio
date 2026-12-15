@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Demo_Key_Only</fullName>
+    <active>true</active>
+    <description>Portfolio sample. Rejects any key that is not a synthetic DEMO- key.</description>
+    <errorConditionFormula>NOT(BEGINS(External_Key__c, &quot;DEMO-&quot;))</errorConditionFormula>
+    <errorDisplayField>External_Key__c</errorDisplayField>
+    <errorMessage>Demo project only. The external key must start with DEMO-.</errorMessage>
+</ValidationRule>

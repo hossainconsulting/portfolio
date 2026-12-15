@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage__c</fullName>
+    <label>Stage</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>New</fullName><default>true</default><label>New</label></value>
+            <value><fullName>Follow-up</fullName><default>false</default><label>Follow-up</label></value>
+            <value><fullName>Quote open</fullName><default>false</default><label>Quote open</label></value>
+            <value><fullName>Booked</fullName><default>false</default><label>Booked</label></value>
+            <value><fullName>Closed won</fullName><default>false</default><label>Closed won</label></value>
+            <value><fullName>Closed lost</fullName><default>false</default><label>Closed lost</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
