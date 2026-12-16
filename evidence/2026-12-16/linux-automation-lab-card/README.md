@@ -35,4 +35,4 @@ Limitations / checks not run:
 - Dark mode was not screenshotted. No CSS changed.
 - The repository link was read from the rendered DOM and the URL returned HTTP 200. The browser did not complete a click-through onto GitHub.
 
-Related issue/PR: pull request for branch `cursor/linux-automation-lab-2666`. Not merged.
+Related issue/PR: https://github.com/hossainconsulting/portfolio/pull/53 — not merged. Commit `4839629b793332efa596d33c15c801dd0699d7a6` on `cursor/linux-automation-lab-2666`.
