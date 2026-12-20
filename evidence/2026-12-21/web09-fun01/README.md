@@ -24,3 +24,9 @@ Verify a controlled mailbox receives the checklist and a persisted consent recor
 At 10:46:47 AEDT on 21 December, one synthetic consented request to the live portfolio opt-in endpoint returned HTTP 503 with "signup is not available right now". On the reviewed Worker source, this exact response is the guard for an unavailable LEAD_WEBHOOK_URL binding. No matching checklist email was found in the approved mailbox after the request. The production binding and receiver must be verified before the successful delivery, persisted consent, live retry and duplicate cases can run.
 
 The public agency CalendarBug event displayed Sydney (GMT+11) and offered 4:00 pm on Tuesday 22 December 2026 for a 20-minute call. No isolated event was verified and the live slot was left unbooked pending approval. Confirmation and reminder tests remain open.
+
+## Approved booking and receiver follow-up
+
+The approved CalendarBug event and time were selected and verified in the booking form: Tuesday 22 December 2026, 4:00–4:20 pm Sydney time (AEDT). CalendarBug requires an attendee phone number. The form was left unsubmitted pending a user-controlled test number, so confirmation and reminder delivery are unverified.
+
+The existing repository configuration documents LEAD_WEBHOOK_URL as a Worker secret and lists provider options. No approved, connected checklist receiver or authenticated Worker configuration route was verified in this session. No placeholder destination was installed and no production binding was changed. Repeat the live consent and email checks once the receiver is connected, then exercise retry and deduplication against its persisted records.
