@@ -18,3 +18,9 @@ Browser script syntax, repository syntax and git diff checks passed. Prompt sync
 ## Outstanding
 
 Verify a controlled mailbox receives the checklist and a persisted consent record exists at the connected provider. Reconcile duplicate and retry behavior in that receiver before adding automatic retries. Exercise booking confirmation, reminder timing, reschedule and cancellation against an authorized test event or slot. WEB09 and FUN01 remain open.
+
+## Live follow-up with the approved inbox
+
+At 10:46:47 AEDT on 21 December, one synthetic consented request to the live portfolio opt-in endpoint returned HTTP 503 with "signup is not available right now". On the reviewed Worker source, this exact response is the guard for an unavailable LEAD_WEBHOOK_URL binding. No matching checklist email was found in the approved mailbox after the request. The production binding and receiver must be verified before the successful delivery, persisted consent, live retry and duplicate cases can run.
+
+The public agency CalendarBug event displayed Sydney (GMT+11) and offered 4:00 pm on Tuesday 22 December 2026 for a 20-minute call. No isolated event was verified and the live slot was left unbooked pending approval. Confirmation and reminder tests remain open.
