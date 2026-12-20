@@ -30,3 +30,7 @@ The public agency CalendarBug event displayed Sydney (GMT+11) and offered 4:00 p
 The approved CalendarBug event and time were selected and verified in the booking form: Tuesday 22 December 2026, 4:00–4:20 pm Sydney time (AEDT). CalendarBug requires an attendee phone number. The form was left unsubmitted pending a user-controlled test number, so confirmation and reminder delivery are unverified.
 
 The existing repository configuration documents LEAD_WEBHOOK_URL as a Worker secret and lists provider options. No approved, connected checklist receiver or authenticated Worker configuration route was verified in this session. No placeholder destination was installed and no production binding was changed. Repeat the live consent and email checks once the receiver is connected, then exercise retry and deduplication against its persisted records.
+
+## Brevo onboarding and Cloudflare verification
+
+The signed-in Cloudflare dashboard for the portfolio production Worker listed CONTACT_EMAIL and did not list LEAD_WEBHOOK_URL. The signed-in Brevo session presented onboarding rather than the workspace's forms and automations. The exit action required an onboarding goal and prior-platform selection. No checklist-compatible intake could be verified, and no binding change or live retest was made in this follow-up.
