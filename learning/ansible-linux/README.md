@@ -15,10 +15,11 @@ control node is rhce-dev (.10); node1 is the proxy (.11); node2 and node3
 are web servers (.12 and .13). The work is toward Red Hat RHCE (EX294).
 The exam is not passed, and no certification is claimed.
 
-P01 ("Stand up the managed-node estate", TKT-101) and P02 ("Baseline host
-hardening and time sync", TKT-102) were completed in December 2026 as simulated
-tickets for Northside Logistics, a fictional company. The runbooks and tickets
-are in `docs/` in that repository. P01 and P02 are 2 of 12 planned ticket-style
+P01 ("Stand up the managed-node estate", TKT-101), P02 ("Baseline host
+hardening and time sync", TKT-102), and P03 ("Load-balanced web tier behind
+HAProxy", TKT-103) were completed in December 2026 as simulated tickets for
+Northside Logistics, a fictional company. The runbooks and tickets are in
+`docs/` in that repository. P01 through P03 are 3 of 12 planned ticket-style
 projects.
 
 The portfolio entry is the Infrastructure card on

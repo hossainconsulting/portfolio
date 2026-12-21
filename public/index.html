@@ -482,7 +482,7 @@
 
   <details>
     <summary>What's in your home lab?</summary>
-    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 and P02 of 12 are done, and the rest is still planned.</p>
+    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P03 of 12 are done, and the rest is still planned.</p>
     <p class="src"><a href="#home-lab">See the home lab →</a></p>
   </details>
 
@@ -576,7 +576,7 @@
       <tr><td>Platform demos</td><td><a href="/demos/">Five fictional client case studies</a></td><td>Portfolio demonstration only. Each page is labelled as a fictional client. Metrics are design targets or simulated illustrations, not paid delivery.</td></tr>
       <tr><td>Agent design</td><td><a href="/service-agent-patterns">Service-agent pattern library</a></td><td>Written analysis; implementation and compliance decisions remain separate.</td></tr>
       <tr><td>Claude API and tool use</td><td><a href="https://github.com/hossainconsulting/portfolio/blob/main/src/index.js">Worker source</a></td><td>Source present; live model, lead delivery and launch controls require verification.</td></tr>
-      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 and P02 of 12 completed December 2026 as simulated tickets TKT-101 and TKT-102 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
+      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P03 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-103 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
     </tbody>
   </table>
   </div>
@@ -922,7 +922,7 @@
     <p>Red Hat Linux administration projects and practice towards the Red Hat
     Certified Engineer exam. I don't hold the certification. Published work
     from this machine is <a href="#linux-automation-lab">Linux Automation Lab</a>,
-    a self-directed lab: P01 and P02 of 12 are done.</p>
+    a self-directed lab: P01 through P03 of 12 are done.</p>
   </div>
 
   <div class="proj">
@@ -951,7 +951,7 @@
 <section id="infrastructure">
   <h2>Infrastructure</h2>
   <p class="tally">Self-directed Linux and Ansible practice on my own hardware.
-  Not paid client work. Two ticket-style projects are done; ten are still planned.</p>
+  Not paid client work. Three ticket-style projects are done; nine are still planned.</p>
 
   <div class="proj" id="linux-automation-lab">
     <div class="proj-hd">
@@ -1010,11 +1010,36 @@
       and per-node re-registration is documented in the P02 runbook.
     </p>
     <p>
-      Ten ticket-style projects are still planned, including users and sudo,
-      web and proxy, storage, monitoring, CI and containers.
+      <strong>P03, completed December 2026 — Load-balanced web tier behind HAProxy.</strong>
+      Written as simulated ticket TKT-103 for Northside Logistics. Deploys
+      Apache (<code>httpd</code>) via <code>roles/webserver</code> on
+      <code>node2</code> and <code>node3</code> with host-identifying pages and
+      a <code>/healthz</code> endpoint, fronted by HAProxy via
+      <code>roles/haproxy_lb</code> on <code>node1</code> with
+      <code>haproxy -c</code> config validation, round-robin balancing, HTTP
+      health checks, <code>firewalld</code> rules, and SELinux enforcing with
+      <code>haproxy_connect_any</code> enabled. Rerun was idempotent
+      (<code>changed=0</code> across all three nodes), and
+      <code>playbooks/p03-verify.yml</code> plus live <code>curl</code> checks
+      confirmed HTTP 200 responses alternating between <code>node2</code> and
+      <code>node3</code> through <code>192.168.56.11</code>.
+    </p>
+    <p>
+      <strong>What broke (P03).</strong> <code>httpd</code> inherited from the
+      <code>clean-base</code> clone was already bound to <code>0.0.0.0:80</code>
+      on <code>node1</code>, preventing HAProxy from starting
+      (<code>Address already in use</code>), and RHEL 9's systemd unit already
+      supplies a PID file. Updating <code>roles/haproxy_lb</code> to stop and
+      disable conflicting <code>httpd</code> on proxy hosts, removing the
+      redundant <code>pidfile</code> directive, and placing P03 group vars under
+      <code>inventory/group_vars/</code> resolved both issues cleanly.
+    </p>
+    <p>
+      Nine ticket-style projects are still planned, including users and sudo,
+      storage, monitoring, CI and containers.
     </p>
     <div class="foot">
-      <span>2 of 12 ticket-style projects</span>
+      <span>3 of 12 ticket-style projects</span>
       <a href="https://github.com/hossainconsulting/linux-automation-lab">repository →</a>
     </div>
   </div>
