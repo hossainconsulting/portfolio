@@ -68,3 +68,7 @@ The public funnel script returned HTTP 200 and contained the new explicit acknow
 Brevo initially listed only its existing Gmail sender. The intended agency mailbox was registered as Hossain Consulting and Brevo displayed Verified after mailbox verification. Brevo separately reported that the sender domain was not authenticated during setup. No DNS changes were made.
 
 Wrangler still reported zero secrets on the production portfolio Worker and 100 percent traffic on version 2c345404-f842-45c4-901f-1842e660d667. The version list showed no newer upload. At 11:19:50 AEDT a valid synthetic request to the approved inbox again received HTTP 503, "signup is not available right now". The pilot did not activate. Live consent persistence, checklist delivery, retries and duplicate handling could not be exercised. No secret or verification code was recorded.
+
+## Live test on the secret-bearing version
+
+Cloudflare reported that version a9526a92-5d3b-4858-a05f-59627c1c13f9 served 100 percent of production traffic and listed BREVO_API_KEY as secret_text. At 11:30:07 AEDT a no-consent request returned HTTP 400 and a valid synthetic request returned HTTP 502 ("could not save your details"). This is the Brevo-path failure response, but it does not identify whether consent recording or message sending failed. No matching checklist message was found in the approved inbox. No duplicate replay was sent after the failed initial attempt. Live consent persistence, delivery, retry and deduplication remain unverified. No key value was accessed.
