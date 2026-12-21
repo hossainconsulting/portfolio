@@ -56,3 +56,9 @@ Production acceptance remains pending secure API credential provisioning, verifi
 ## Production deployment preflight
 
 The user reported saving BREVO_API_KEY in Cloudflare. The tracked checkout matched reviewed PR head 0c36f142338cadcc8706f189957af69d5f946ff8. Wrangler 4.129.0 successfully compiled the Worker and 109 assets with the approved inbox allowlist and keep-vars in a dry run. Wrangler whoami reported expired authentication and could not refresh in the non-interactive environment. No production upload was attempted. Brevo sender, live consent, inbox delivery, retry and duplicate behavior remain unverified.
+
+## Production deployment and live consent checks
+
+Wrangler authenticated to the portfolio account using the Windows trusted CA store. Production was deployed from PR #54 commit 8378edbe27fdab25b8f582de4fd0e3b6de91294a. The previous Worker version was d76c184c-c20f-4343-91ae-2fb1d773a748. Deployment status reported 100 percent on version 2c345404-f842-45c4-901f-1842e660d667. The deploy preserved existing variables and set the test-inbox allowlist.
+
+The public funnel script returned HTTP 200 and contained the new explicit acknowledgement guard. Live missing-consent and unknown-version cases returned HTTP 400. A valid synthetic checklist request to the approved inbox returned HTTP 503. Wrangler listed zero Worker secrets before and after deployment, so the direct Brevo pilot could not activate. Brevo sender verification, persisted provider consent, actual inbox delivery and live retry/duplicate checks remain outstanding. No secret value was read or recorded.
