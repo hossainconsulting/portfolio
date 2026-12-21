@@ -62,3 +62,9 @@ The user reported saving BREVO_API_KEY in Cloudflare. The tracked checkout match
 Wrangler authenticated to the portfolio account using the Windows trusted CA store. Production was deployed from PR #54 commit 8378edbe27fdab25b8f582de4fd0e3b6de91294a. The previous Worker version was d76c184c-c20f-4343-91ae-2fb1d773a748. Deployment status reported 100 percent on version 2c345404-f842-45c4-901f-1842e660d667. The deploy preserved existing variables and set the test-inbox allowlist.
 
 The public funnel script returned HTTP 200 and contained the new explicit acknowledgement guard. Live missing-consent and unknown-version cases returned HTTP 400. A valid synthetic checklist request to the approved inbox returned HTTP 503. Wrangler listed zero Worker secrets before and after deployment, so the direct Brevo pilot could not activate. Brevo sender verification, persisted provider consent, actual inbox delivery and live retry/duplicate checks remain outstanding. No secret value was read or recorded.
+
+## Brevo sender verification and production retest
+
+Brevo initially listed only its existing Gmail sender. The intended agency mailbox was registered as Hossain Consulting and Brevo displayed Verified after mailbox verification. Brevo separately reported that the sender domain was not authenticated during setup. No DNS changes were made.
+
+Wrangler still reported zero secrets on the production portfolio Worker and 100 percent traffic on version 2c345404-f842-45c4-901f-1842e660d667. The version list showed no newer upload. At 11:19:50 AEDT a valid synthetic request to the approved inbox again received HTTP 503, "signup is not available right now". The pilot did not activate. Live consent persistence, checklist delivery, retries and duplicate handling could not be exercised. No secret or verification code was recorded.
