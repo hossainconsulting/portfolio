@@ -72,3 +72,11 @@ Wrangler still reported zero secrets on the production portfolio Worker and 100 
 ## Live test on the secret-bearing version
 
 Cloudflare reported that version a9526a92-5d3b-4858-a05f-59627c1c13f9 served 100 percent of production traffic and listed BREVO_API_KEY as secret_text. At 11:30:07 AEDT a no-consent request returned HTTP 400 and a valid synthetic request returned HTTP 502 ("could not save your details"). This is the Brevo-path failure response, but it does not identify whether consent recording or message sending failed. No matching checklist message was found in the approved inbox. No duplicate replay was sent after the failed initial attempt. Live consent persistence, delivery, retry and deduplication remain unverified. No key value was accessed.
+
+## Brevo 502 diagnosis, production fix and verification
+
+Sanitized Cloudflare logs isolated the 502 to a redirect during the Brevo consent event. The Worker now handles one redirect on the same HTTPS origin and blocks credential forwarding to other origins. Request timeouts use an AbortController, and diagnostics emit only fixed classifications or HTTP status. Production version 7e02ff72-6947-4401-8f92-1d2473ed4007 includes this fix.
+
+The first successful post-fix request returned HTTP 200 and the approved inbox received the checklist at 11:35:38 AEDT from the verified agency sender. The Worker requires a successful Brevo consent-event response before sending. This verifies API acceptance, with independent inspection of Brevo's stored event still outstanding. The PDF URL returned HTTP 200 application/pdf.
+
+An identical replay at 11:36:05 AEDT returned HTTP 200 and the inbox search still showed one checklist message. The observed deduplication is within Brevo's 30-minute window. Consent may be recorded more than once. The local mock verifies that an accepted email request with a lost response is retried using the same key. A forced provider outage was not run in production, and no provider record or secret value was exported.

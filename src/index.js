@@ -299,8 +299,10 @@ async function handleOptin(request, env) {
     try {
       await deliverBrevoChecklist(lead, env);
       return json({ ok: true });
-    } catch {
-      console.error("OPTIN Brevo delivery failed");
+    } catch (err) {
+      const stage = err?.message === "Brevo API credential format invalid" || /^Brevo (?:consent event|checklist email) (?:was rejected: HTTP [45][0-9]{2}|transport failed: (?:timeout|redirect|header|type|other))$/.test(err?.message)
+        ? err.message : "transport or runtime failure";
+      console.error("OPTIN Brevo delivery failed:", stage);
       return json({ error: "could not save your details" }, 502);
     }
   }
