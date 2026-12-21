@@ -34,3 +34,7 @@ The existing repository configuration documents LEAD_WEBHOOK_URL as a Worker sec
 ## Brevo onboarding and Cloudflare verification
 
 The signed-in Cloudflare dashboard for the portfolio production Worker listed CONTACT_EMAIL and did not list LEAD_WEBHOOK_URL. The signed-in Brevo session presented onboarding rather than the workspace's forms and automations. The exit action required an onboarding goal and prior-platform selection. No checklist-compatible intake could be verified, and no binding change or live retest was made in this follow-up.
+
+## Brevo workspace verification after onboarding
+
+In the signed-in Hossain Consulting workspace, the Brevo Forms > Sign-up view showed the empty-state prompt to create a sign-up form. Automations showed the first-automation onboarding screen and said automations would be ready once the user profile was complete. These views exposed no existing checklist intake. The production binding requires a compatible receiver, so it was left unchanged. No new signup was sent during this check. The prior HTTP 503 and missing-binding findings still block live consent persistence, checklist email, retries and duplicate verification.
