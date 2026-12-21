@@ -80,3 +80,9 @@ Sanitized Cloudflare logs isolated the 502 to a redirect during the Brevo consen
 The first successful post-fix request returned HTTP 200 and the approved inbox received the checklist at 11:35:38 AEDT from the verified agency sender. The Worker requires a successful Brevo consent-event response before sending. This verifies API acceptance, with independent inspection of Brevo's stored event still outstanding. The PDF URL returned HTTP 200 application/pdf.
 
 An identical replay at 11:36:05 AEDT returned HTTP 200 and the inbox search still showed one checklist message. The observed deduplication is within Brevo's 30-minute window. Consent may be recorded more than once. The local mock verifies that an accepted email request with a lost response is retried using the same key. A forced provider outage was not run in production, and no provider record or secret value was exported.
+
+## Brevo contact timeline verification
+
+Brevo's contact history showed two stored portfolio_checklist_consent events for the approved test contact, each displaying given as 1, page as /checklist and version as 2026-10-15. The history also showed one transactional checklist email delivered at 11:35 AEDT. This independently confirms consent persistence and one delivery across the initial request and replay. The replay logged another consent event.
+
+The pilot remains restricted to the approved inbox. A real transient provider failure was not injected in production. Public rollout, consent-event deduplication if required, and CalendarBug confirmation/reminder lifecycle tests remain open.
