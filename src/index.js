@@ -7,6 +7,7 @@
 // means the history arriving here is client-controlled, so everything below treats it as
 // untrusted: shape, size and turn count are all capped before a request is billed.
 
+import { deliverBrevoChecklist } from "./brevo-checklist.js";
 import Anthropic, {
   APIConnectionError,
   APIError,
@@ -292,6 +293,17 @@ async function handleOptin(request, env) {
     consent: { given: true, version: CHECKLIST_CONSENT_VERSION, page: "/checklist" },
     utm,
   };
+
+  // The direct-provider pilot only sends to the configured, approved test inbox.
+  if (env.BREVO_API_KEY && env.CONTACT_EMAIL && lead.email === env.BREVO_CHECKLIST_TEST_EMAIL) {
+    try {
+      await deliverBrevoChecklist(lead, env);
+      return json({ ok: true });
+    } catch {
+      console.error("OPTIN Brevo delivery failed");
+      return json({ error: "could not save your details" }, 502);
+    }
+  }
 
   if (!env.LEAD_WEBHOOK_URL) {
     console.error("OPTIN not delivered: LEAD_WEBHOOK_URL unset");

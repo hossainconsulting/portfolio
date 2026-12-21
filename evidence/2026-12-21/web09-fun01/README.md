@@ -44,3 +44,11 @@ In the signed-in Hossain Consulting workspace, the Brevo Forms > Sign-up view sh
 In the signed-in Hossain Consulting workspace, Plugins & Integrations > Webhooks > Inbound webhook displayed "Inbound webhooks is only available on enterprise plan." The creation dialog showed an upgrade action instead of a creation action. This blocks the native intake compatible with the current production Worker's HTTP POST contract.
 
 No subscription upgrade, receiver activation, secret change, or further live submission was performed. The prior HTTP 503 remains the last live result. A server-side Brevo API integration is an alternative to evaluate separately. It needs secure credential provisioning, an approved sender and an explicit consent and idempotency design before production activation.
+
+## Direct Brevo API pilot
+
+The Worker now supports a pilot scoped to the address configured in BREVO_CHECKLIST_TEST_EMAIL when the BREVO_API_KEY secret and CONTACT_EMAIL sender are configured. The existing webhook behavior remains available. The pilot posts a versioned, timestamped consent event to Brevo before requesting the checklist email. It does not start a nurture sequence.
+
+Local mock tests passed for consent mapping, rejected consent events, an email API response lost after acceptance, reuse of the same delivery key on retry, and Brevo's documented duplicate-email response. Repeated submissions can record multiple consent events. Email deduplication is limited to Brevo's documented 30-minute window. Worker consent tests and npm syntax checks passed. Prompt sync remained skipped because the private source was unavailable.
+
+Production acceptance remains pending secure API credential provisioning, verification of the Brevo sender and deployment. No production email, consent event, retry or duplicate result is claimed for this patch.
