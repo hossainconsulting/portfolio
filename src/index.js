@@ -7,6 +7,7 @@
 // means the history arriving here is client-controlled, so everything below treats it as
 // untrusted: shape, size and turn count are all capped before a request is billed.
 
+import { deliverBrevoChecklist } from "./brevo-checklist.js";
 import Anthropic, {
   APIConnectionError,
   APIError,
@@ -251,6 +252,8 @@ async function handleChat(request, env, ctx) {
 // LEAD_WEBHOOK_URL (the email platform or automation that sends the sequence). The record
 // carries the consent evidence: tick, wording version and timestamp. When no webhook is
 // configured the endpoint says so (503) instead of pretending the person was subscribed.
+// Keep this version in sync with data-consent in public/checklist.html.
+const CHECKLIST_CONSENT_VERSION = "2026-10-15";
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 const clip = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
 
@@ -270,6 +273,9 @@ async function handleOptin(request, env) {
   if (!EMAIL_RE.test(email)) return json({ error: "enter a valid email" }, 400);
   if (!name) return json({ error: "enter your first name" }, 400);
   if (b?.consent !== true) return json({ error: "consent is required" }, 400);
+  if (b?.consent_version !== CHECKLIST_CONSENT_VERSION || b?.page !== "/checklist") {
+    return json({ error: "reload the checklist and confirm consent again" }, 400);
+  }
 
   const utm = {};
   for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
@@ -284,9 +290,22 @@ async function handleOptin(request, env) {
     email,
     business: clip(b?.business, 120),
     trade: clip(b?.trade, 60),
-    consent: { given: true, version: clip(b?.consent_version, 20), page: clip(b?.page, 80) },
+    consent: { given: true, version: CHECKLIST_CONSENT_VERSION, page: "/checklist" },
     utm,
   };
+
+  // The direct-provider pilot only sends to the configured, approved test inbox.
+  if (env.BREVO_API_KEY && env.CONTACT_EMAIL && lead.email === env.BREVO_CHECKLIST_TEST_EMAIL) {
+    try {
+      await deliverBrevoChecklist(lead, env);
+      return json({ ok: true });
+    } catch (err) {
+      const stage = err?.message === "Brevo API credential format invalid" || /^Brevo (?:consent event|checklist email) (?:was rejected: HTTP [45][0-9]{2}|transport failed: (?:timeout|redirect|header|type|other))$/.test(err?.message)
+        ? err.message : "transport or runtime failure";
+      console.error("OPTIN Brevo delivery failed:", stage);
+      return json({ error: "could not save your details" }, 502);
+    }
+  }
 
   if (!env.LEAD_WEBHOOK_URL) {
     console.error("OPTIN not delivered: LEAD_WEBHOOK_URL unset");
