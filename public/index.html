@@ -482,7 +482,7 @@
 
   <details>
     <summary>What's in your home lab?</summary>
-    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. The Ansible track is planned.</p>
+    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 of 12 is done, and the rest is still planned.</p>
     <p class="src"><a href="#home-lab">See the home lab →</a></p>
   </details>
 
@@ -576,7 +576,7 @@
       <tr><td>Platform demos</td><td><a href="/demos/">Five fictional client case studies</a></td><td>Portfolio demonstration only. Each page is labelled as a fictional client. Metrics are design targets or simulated illustrations, not paid delivery.</td></tr>
       <tr><td>Agent design</td><td><a href="/service-agent-patterns">Service-agent pattern library</a></td><td>Written analysis; implementation and compliance decisions remain separate.</td></tr>
       <tr><td>Claude API and tool use</td><td><a href="https://github.com/hossainconsulting/portfolio/blob/main/src/index.js">Worker source</a></td><td>Source present; live model, lead delivery and launch controls require verification.</td></tr>
-      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/portfolio/tree/main/learning/ansible-linux">Curriculum and starter playbooks</a></td><td>Planned learning track; all twelve modules marked Not started.</td></tr>
+      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 of 12 completed December 2026 as simulated ticket TKT-101 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
     </tbody>
   </table>
   </div>
@@ -920,8 +920,9 @@
     </div>
     <div class="cert">Red Hat Enterprise Linux 9 · Linux administration, studying for RHCE</div>
     <p>Red Hat Linux administration projects and practice towards the Red Hat
-    Certified Engineer exam. I don't hold the certification; exercises are not
-    published yet.</p>
+    Certified Engineer exam. I don't hold the certification. Published work
+    from this machine is <a href="#linux-automation-lab">Linux Automation Lab</a>,
+    a self-directed lab: P01 of 12 is done.</p>
   </div>
 
   <div class="proj">
@@ -947,29 +948,50 @@
   </div>
 </section>
 
-<section>
+<section id="infrastructure">
   <h2>Infrastructure</h2>
-  <p class="tally">What everything above runs on. A learning track rather than a
-  simulated engagement: Linux by hand first, then Ansible to make it repeatable.</p>
+  <p class="tally">Self-directed Linux and Ansible practice on my own hardware.
+  Not paid client work. One ticket-style project is done; eleven are still planned.</p>
 
-  <div class="proj">
+  <div class="proj" id="linux-automation-lab">
     <div class="proj-hd">
-      <h3>Ansible with Linux</h3>
-      <span class="status wip">Planned</span>
+      <h3>Linux Automation Lab</h3>
+      <span class="status wip">In progress</span>
     </div>
-    <div class="cert">Linux administration · Ansible</div>
+    <div class="cert">Self-directed lab project · RHEL 9 · ansible-core 2.14 · RHCE (EX294) not yet passed</div>
     <p>
-      A planned twelve-module curriculum across a four-VM lab — two Ubuntu web hosts and a Rocky
-      Linux database host, so every playbook has to cope with two package
-      managers. Users, permissions, <code>systemd</code> and SSH hardening done
-      manually before any of it is automated; then inventory, idempotent
-      playbooks, templates and handlers, roles, Vault, and a full lab rebuilt
-      from a blank VM in one command. The planned modules will each end with a note recording
-      what broke, not what the documentation says.
+      VirtualBox linked clones on the internal network 192.168.56.0/24.
+      The control node is rhce-dev (192.168.56.10). node1 is the proxy
+      (192.168.56.11). node2 and node3 are web servers (192.168.56.12 and
+      192.168.56.13). I'm working toward Red Hat RHCE (EX294). I haven't
+      passed the exam and I don't hold the certification.
+    </p>
+    <p>
+      <strong>P01, completed December 2026 — Stand up the managed-node estate.</strong>
+      Written as simulated ticket TKT-101 for Northside Logistics, a fictional
+      company. I built three managed nodes from clones and gave each a unique
+      hostname, machine-id, SSH host keys and static IP, plus a dedicated lab
+      SSH key. Inventory groups are <code>proxy</code>, <code>webservers</code>
+      and <code>prod</code> (the parent group). A bootstrap playbook creates an
+      <code>ansible</code> service account with key login and a sudoers drop-in
+      checked with <code>visudo</code>. A second run was idempotent
+      (<code>changed=0</code>). The nodes were snapshotted. The runbook and
+      the ticket are in <code>docs/</code> in the lab repository.
+    </p>
+    <p>
+      <strong>What broke.</strong> Cloned VMs inherited NAT port-forward rules.
+      That caused an SSH port clash, reported as "Connection reset", on the
+      control node until the duplicate rules were removed. Running per-node
+      commands on the wrong node gave two nodes the same identity. Checking
+      the hostname first fixed that.
+    </p>
+    <p>
+      Eleven ticket-style projects are still planned, including users and sudo,
+      web and proxy, storage, SELinux, firewalls, monitoring, CI and containers.
     </p>
     <div class="foot">
-      <span>12 modules · 4 hosts</span>
-      <a href="https://github.com/hossainconsulting/portfolio/tree/main/learning/ansible-linux">learning track →</a>
+      <span>1 of 12 ticket-style projects</span>
+      <a href="https://github.com/hossainconsulting/linux-automation-lab">repository →</a>
     </div>
   </div>
 </section>

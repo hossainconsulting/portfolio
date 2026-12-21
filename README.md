@@ -220,6 +220,12 @@ public Coppergum package and is not republished here.
 Home Services AI is a self-directed AI engineering project.
 In-progress and queued work must not be presented as completed delivery.
 
+Linux Automation Lab is a self-directed lab project, not paid work.
+Northside Logistics, named on simulated ticket TKT-101, is a fictional company.
+P01 of 12 planned ticket-style projects was completed in December 2026.
+The RHCE (EX294) exam is not passed. The public repository is
+[hossainconsulting/linux-automation-lab](https://github.com/hossainconsulting/linux-automation-lab).
+
 No real customer data is used in these portfolio simulations.
 
 ## Verified Salesforce credentials
@@ -260,9 +266,21 @@ not change existing authorship, licensing or project completion claims.
 
 The source includes [public/links.html](public/links.html), a social preview image, robots.txt, sitemap.xml and an IndexNow verification file. Homepage canonical, social preview and structured-data markup are source configuration, not evidence of deployment, indexing, account ownership or search-engine verification. Account registrations and publication require separate authorised work.
 
-## Learning tracks
+## Linux Automation Lab
 
-[learning/ansible-linux](learning/ansible-linux) contains the planned twelve-module Ansible with Linux curriculum, lab inventory and starter playbooks. All modules are recorded as Not started. These files are repository learning material; the configured static asset directory is public/, so learning/ is not uploaded as site assets.
+The current lab is the public repository
+[hossainconsulting/linux-automation-lab](https://github.com/hossainconsulting/linux-automation-lab):
+RHEL 9, ansible-core 2.14, and VirtualBox linked clones on 192.168.56.0/24,
+working toward RHCE (EX294). The exam is not passed. P01 of 12
+("Stand up the managed-node estate") was completed in December 2026 as
+simulated ticket TKT-101 for fictional Northside Logistics. The homepage
+Infrastructure card is the portfolio entry.
+
+[learning/ansible-linux](learning/ansible-linux) used to hold a separate
+planned curriculum (Ubuntu and Rocky hosts, twelve modules, all recorded as
+Not started). That curriculum was not started. The folder now points at the
+public lab. Those files are not site assets: the static asset directory is
+`public/`.
 
 ## Recruiter evidence navigation
 
