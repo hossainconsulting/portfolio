@@ -38,3 +38,9 @@ The signed-in Cloudflare dashboard for the portfolio production Worker listed CO
 ## Brevo workspace verification after onboarding
 
 In the signed-in Hossain Consulting workspace, the Brevo Forms > Sign-up view showed the empty-state prompt to create a sign-up form. Automations showed the first-automation onboarding screen and said automations would be ready once the user profile was complete. These views exposed no existing checklist intake. The production binding requires a compatible receiver, so it was left unchanged. No new signup was sent during this check. The prior HTTP 503 and missing-binding findings still block live consent persistence, checklist email, retries and duplicate verification.
+
+## Native Brevo inbound webhook availability
+
+In the signed-in Hossain Consulting workspace, Plugins & Integrations > Webhooks > Inbound webhook displayed "Inbound webhooks is only available on enterprise plan." The creation dialog showed an upgrade action instead of a creation action. This blocks the native intake compatible with the current production Worker's HTTP POST contract.
+
+No subscription upgrade, receiver activation, secret change, or further live submission was performed. The prior HTTP 503 remains the last live result. A server-side Brevo API integration is an alternative to evaluate separately. It needs secure credential provisioning, an approved sender and an explicit consent and idempotency design before production activation.
