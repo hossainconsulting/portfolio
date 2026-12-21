@@ -482,7 +482,7 @@
 
   <details>
     <summary>What's in your home lab?</summary>
-    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 of 12 is done, and the rest is still planned.</p>
+    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 and P02 of 12 are done, and the rest is still planned.</p>
     <p class="src"><a href="#home-lab">See the home lab →</a></p>
   </details>
 
@@ -576,7 +576,7 @@
       <tr><td>Platform demos</td><td><a href="/demos/">Five fictional client case studies</a></td><td>Portfolio demonstration only. Each page is labelled as a fictional client. Metrics are design targets or simulated illustrations, not paid delivery.</td></tr>
       <tr><td>Agent design</td><td><a href="/service-agent-patterns">Service-agent pattern library</a></td><td>Written analysis; implementation and compliance decisions remain separate.</td></tr>
       <tr><td>Claude API and tool use</td><td><a href="https://github.com/hossainconsulting/portfolio/blob/main/src/index.js">Worker source</a></td><td>Source present; live model, lead delivery and launch controls require verification.</td></tr>
-      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 of 12 completed December 2026 as simulated ticket TKT-101 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
+      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 and P02 of 12 completed December 2026 as simulated tickets TKT-101 and TKT-102 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
     </tbody>
   </table>
   </div>
@@ -922,7 +922,7 @@
     <p>Red Hat Linux administration projects and practice towards the Red Hat
     Certified Engineer exam. I don't hold the certification. Published work
     from this machine is <a href="#linux-automation-lab">Linux Automation Lab</a>,
-    a self-directed lab: P01 of 12 is done.</p>
+    a self-directed lab: P01 and P02 of 12 are done.</p>
   </div>
 
   <div class="proj">
@@ -951,7 +951,7 @@
 <section id="infrastructure">
   <h2>Infrastructure</h2>
   <p class="tally">Self-directed Linux and Ansible practice on my own hardware.
-  Not paid client work. One ticket-style project is done; eleven are still planned.</p>
+  Not paid client work. Two ticket-style projects are done; ten are still planned.</p>
 
   <div class="proj" id="linux-automation-lab">
     <div class="proj-hd">
@@ -979,18 +979,42 @@
       the ticket are in <code>docs/</code> in the lab repository.
     </p>
     <p>
-      <strong>What broke.</strong> Cloned VMs inherited NAT port-forward rules.
+      <strong>What broke (P01).</strong> Cloned VMs inherited NAT port-forward rules.
       That caused an SSH port clash, reported as "Connection reset", on the
       control node until the duplicate rules were removed. Running per-node
       commands on the wrong node gave two nodes the same identity. Checking
       the hostname first fixed that.
     </p>
     <p>
-      Eleven ticket-style projects are still planned, including users and sudo,
-      web and proxy, storage, SELinux, firewalls, monitoring, CI and containers.
+      <strong>P02, completed December 2026 — Baseline host hardening and time sync.</strong>
+      Written as simulated ticket TKT-102 for Northside Logistics. Applies
+      <code>rhel-system-roles.timesync</code> and a reusable
+      <code>base_hardening</code> role across <code>prod</code>
+      (<code>node1</code>–<code>node3</code>) for SELinux enforcing mode,
+      <code>firewalld</code>, a validated SSH hardening drop-in
+      (<code>/etc/ssh/sshd_config.d/01-hardening.conf</code> checked with
+      <code>sshd -t</code> before saving, prefixed <code>01-</code> to precede
+      <code>50-redhat.conf</code>), and a managed MOTD banner. Dry-run and apply
+      completed cleanly (<code>changed=5</code> per host), a second run was
+      idempotent (<code>changed=0</code>), and a read-only verification playbook
+      (<code>playbooks/p02-verify.yml</code>) passed all assertions on all three
+      nodes.
+    </p>
+    <p>
+      <strong>What broke (P02).</strong> Linked clones inherited the control
+      node's RHSM consumer identity; when <code>rhce-dev</code> rotated its
+      entitlement certificate, <code>dnf</code> on <code>node1</code>–<code>node3</code>
+      returned HTTP 403 from <code>cdn.redhat.com</code>. Running
+      <code>subscription-manager refresh</code> restored valid entitlement
+      certificates on all three nodes without affecting <code>rhce-dev</code>,
+      and per-node re-registration is documented in the P02 runbook.
+    </p>
+    <p>
+      Ten ticket-style projects are still planned, including users and sudo,
+      web and proxy, storage, monitoring, CI and containers.
     </p>
     <div class="foot">
-      <span>1 of 12 ticket-style projects</span>
+      <span>2 of 12 ticket-style projects</span>
       <a href="https://github.com/hossainconsulting/linux-automation-lab">repository →</a>
     </div>
   </div>
