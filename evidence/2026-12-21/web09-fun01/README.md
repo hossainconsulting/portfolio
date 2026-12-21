@@ -52,3 +52,7 @@ The Worker now supports a pilot scoped to the address configured in BREVO_CHECKL
 Local mock tests passed for consent mapping, rejected consent events, an email API response lost after acceptance, reuse of the same delivery key on retry, and Brevo's documented duplicate-email response. Repeated submissions can record multiple consent events. Email deduplication is limited to Brevo's documented 30-minute window. Worker consent tests and npm syntax checks passed. Prompt sync remained skipped because the private source was unavailable.
 
 Production acceptance remains pending secure API credential provisioning, verification of the Brevo sender and deployment. No production email, consent event, retry or duplicate result is claimed for this patch.
+
+## Production deployment preflight
+
+The user reported saving BREVO_API_KEY in Cloudflare. The tracked checkout matched reviewed PR head 0c36f142338cadcc8706f189957af69d5f946ff8. Wrangler 4.129.0 successfully compiled the Worker and 109 assets with the approved inbox allowlist and keep-vars in a dry run. Wrangler whoami reported expired authentication and could not refresh in the non-interactive environment. No production upload was attempted. Brevo sender, live consent, inbox delivery, retry and duplicate behavior remain unverified.
