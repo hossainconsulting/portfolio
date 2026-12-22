@@ -482,7 +482,7 @@
 
   <details>
     <summary>What's in your home lab?</summary>
-    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P03 of 12 are done, and the rest is still planned.</p>
+    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P04 of 12 are done, and the rest is still planned.</p>
     <p class="src"><a href="#home-lab">See the home lab →</a></p>
   </details>
 
@@ -576,7 +576,7 @@
       <tr><td>Platform demos</td><td><a href="/demos/">Five fictional client case studies</a></td><td>Portfolio demonstration only. Each page is labelled as a fictional client. Metrics are design targets or simulated illustrations, not paid delivery.</td></tr>
       <tr><td>Agent design</td><td><a href="/service-agent-patterns">Service-agent pattern library</a></td><td>Written analysis; implementation and compliance decisions remain separate.</td></tr>
       <tr><td>Claude API and tool use</td><td><a href="https://github.com/hossainconsulting/portfolio/blob/main/src/index.js">Worker source</a></td><td>Source present; live model, lead delivery and launch controls require verification.</td></tr>
-      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P03 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-103 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
+      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P04 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
     </tbody>
   </table>
   </div>
@@ -922,7 +922,7 @@
     <p>Red Hat Linux administration projects and practice towards the Red Hat
     Certified Engineer exam. I don't hold the certification. Published work
     from this machine is <a href="#linux-automation-lab">Linux Automation Lab</a>,
-    a self-directed lab: P01 through P03 of 12 are done.</p>
+    a self-directed lab: P01 through P04 of 12 are done.</p>
   </div>
 
   <div class="proj">
@@ -951,7 +951,7 @@
 <section id="infrastructure">
   <h2>Infrastructure</h2>
   <p class="tally">Self-directed Linux and Ansible practice on my own hardware.
-  Not paid client work. Three ticket-style projects are done; nine are still planned.</p>
+  Not paid client work. Four ticket-style projects are done; eight are still planned.</p>
 
   <div class="proj" id="linux-automation-lab">
     <div class="proj-hd">
@@ -1035,11 +1035,35 @@
       <code>inventory/group_vars/</code> resolved both issues cleanly.
     </p>
     <p>
-      Nine ticket-style projects are still planned, including users and sudo,
-      storage, monitoring, CI and containers.
+      <strong>P04, completed December 2026 — Users, groups, least-privilege sudo, and Ansible Vault.</strong>
+      Written as simulated ticket TKT-104 for Northside Logistics. Uses
+      <code>roles/users_sudo</code> and an AES256 Ansible Vault file
+      (<code>vars/p04-vault.yml</code>, with <code>.vault_pass</code> kept local
+      and gitignored) to manage four operational groups (GIDs 3001–3004), four
+      user accounts (UIDs 3101–3104) with Vault-sourced SHA-512 password hashes
+      under <code>no_log: true</code>, offboarded account removal,
+      <code>visudo</code>-validated role-scoped sudoers drop-ins
+      (<code>20-opsadmin</code>, <code>30-webops</code> on
+      <code>webservers</code>, <code>30-proxyops</code> on <code>proxy</code>),
+      and SGID ops directory <code>/srv/northside/ops</code>
+      (<code>2775</code>). Apply was idempotent (<code>changed=0</code> on
+      rerun), and read-only <code>playbooks/p04-verify.yml</code> passed all 12
+      tasks per host without requiring the Vault password.
+    </p>
+    <p>
+      <strong>What broke (P04).</strong> Running nine VirtualBox VMs on the
+      laptop during a <code>--live</code> snapshot wedged <code>node3</code> in
+      <code>livesnapshotting</code> and stalled <code>node1</code> on a warm
+      reset. Saving state on the five non-RHCE VMs, cold-booting
+      <code>node1</code> and <code>node3</code>, and switching to offline
+      snapshots resolved the contention cleanly.
+    </p>
+    <p>
+      Eight ticket-style projects are still planned, including storage,
+      monitoring, CI and containers.
     </p>
     <div class="foot">
-      <span>3 of 12 ticket-style projects</span>
+      <span>4 of 12 ticket-style projects</span>
       <a href="https://github.com/hossainconsulting/linux-automation-lab">repository →</a>
     </div>
   </div>
