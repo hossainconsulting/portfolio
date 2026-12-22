@@ -1,0 +1,35 @@
+{
+  "specimen": "portfolio-demo",
+  "label": "Demo project / fictional client: built for portfolio demonstration",
+  "client": "Spinifex Practice Coaching",
+  "client_status": "fictional",
+  "platform": "ScalePlus (Scale.gg)",
+  "crm": "PipeLeads",
+  "pipeline": "Coaching enquiry",
+  "stages": [
+    { "name": "New enquiry", "owner_action": "Read it the next Sydney business morning" },
+    { "name": "Discovery booked", "owner_action": "Prepare. No extra marketing email." },
+    { "name": "Proposal", "owner_action": "Follow the open proposal once, internally" },
+    { "name": "Won", "owner_action": "Stop reminders" },
+    { "name": "Lost", "owner_action": "Stop reminders" },
+    { "name": "Nurture", "owner_action": "Only with marketing consent" }
+  ],
+  "sample_records": [
+    {
+      "external_key": "DEMO-01",
+      "trade": "Electrician",
+      "suburb": "Randwick",
+      "stage": "New enquiry",
+      "marketing_consent": false,
+      "person": "Not named. A live record would hold a person; this sample does not."
+    },
+    {
+      "external_key": "DEMO-02",
+      "trade": "Plumber",
+      "suburb": "Parramatta",
+      "stage": "New enquiry",
+      "marketing_consent": true,
+      "consent_note": "Checkbox specimen only. No address is stored here."
+    }
+  ]
+}

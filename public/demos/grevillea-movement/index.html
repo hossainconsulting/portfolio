@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grevillea Movement Clinic — HubSpot demo — Hemayet Hossain</title>
+<meta name="description" content="Fictional Leichhardt physiotherapy clinic. A HubSpot inbound pipeline and lead-scoring specimen. Demo project, not a client.">
+<link rel="canonical" href="https://portfolio.hossainconsulting.com/demos/grevillea-movement/">
+<link rel="stylesheet" href="/demos/demos.css">
+<script src="/site-tracking.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="banner">Demo project / fictional client: built for portfolio demonstration</p>
+    <div class="eyebrow">HubSpot · Fictional clinic · Leichhardt, NSW</div>
+    <h1>Grevillea Movement Clinic</h1>
+    <p class="sub">A physiotherapy clinic wants a steadier flow of intro appointments from the inner west. Reception currently writes enquiries in a paper book. The marketing tool must not become a second clinical record.</p>
+    <div class="links">
+      <a href="/demos/">All demos</a>
+      <a href="/">Portfolio</a>
+      <a href="#sample">Inspect the specimen</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>The challenge</h2>
+    <ul>
+      <li>New-patient enquiries, returning patients and referrers land in the same notebook, so nobody can see which ones are waiting on a call.</li>
+      <li>A newsletter signup and an appointment request are different consents. Ticking neither should be the default.</li>
+      <li>Diagnosis, treatment notes, Medicare numbers and health-fund numbers are sensitive health information. They do not belong on a marketing contact.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>What was built</h2>
+    <p>A HubSpot configuration specimen: a deal pipeline, contact properties, a lead-score model and a workflow spec. It was not imported into a portal. There is no portal id and no private app token in the files.</p>
+    <ul>
+      <li><strong>Pipeline.</strong> New enquiry, Qualified, Intro booked, Attended, Nurture — consent only, Closed.</li>
+      <li><strong>Properties that are allowed.</strong> Enquiry type, suburb, preferred time, service interest (physiotherapy, exercise class, or not sure), marketing consent, consent time, consent source, lead score, lifecycle stage.</li>
+      <li><strong>Properties that are refused.</strong> Diagnosis, treatment notes, Medicare number, health-fund number, date of birth, clinical attachments.</li>
+      <li><strong>Score.</strong> Points are added only when marketing consent is true. No consent sets the score back to zero and blocks marketing workflows. Booking an intro is worth more than opening an email, and the nurture stops once they are booked.</li>
+      <li><strong>Workflow, specification only.</strong> Create the deal, create an internal reception task, then branch. Without consent, stop. With consent and a timestamp, one acknowledgement email and, two Sydney business days later, one follow-up if they are still unbooked and still subscribed.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>How an enquiry is handled</h2>
+    <ol class="flow" aria-label="Grevillea enquiry flow">
+      <li><strong>1. Form</strong><span>Name, email, suburb, preferred time, service interest. Collection notice beside the form. Clinical questions are not on it.</span></li>
+      <li><strong>2. Consent branch</strong><span>The marketing checkbox is unchecked. Appointment requests still create an internal task either way.</span></li>
+      <li><strong>3. Reception task</strong><span>The front desk calls about the booking. That call is the service, not a newsletter.</span></li>
+      <li><strong>4. Two emails, only with consent</strong><span>Each identifies Grevillea Movement Clinic, Leichhardt NSW, and includes an unsubscribe.</span></li>
+      <li><strong>5. Booked</strong><span>Nurture stops. A booking confirmation talks about that appointment and is not reused as permission for later marketing.</span></li>
+    </ol>
+    <figure class="figure">
+      <svg viewBox="0 0 760 220" role="img" aria-labelledby="gv-title">
+        <title id="gv-title">Illustrated score bands for the fictional clinic. Not a HubSpot screenshot.</title>
+        <rect width="760" height="220" rx="8" fill="var(--sunk)"/>
+        <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+          <text x="16" y="28" fill="var(--ink-3)" font-size="12" font-weight="700">LEAD SCORE · DESIGN BANDS · NOT A LIVE PORTAL</text>
+          <rect x="16" y="48" width="230" height="150" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+          <text x="28" y="74" fill="var(--ink)" font-size="14" font-weight="700">0–9 Reception only</text>
+          <text x="28" y="100" fill="var(--ink-2)" font-size="13">Internal task.</text>
+          <text x="28" y="120" fill="var(--ink-2)" font-size="13">No marketing email.</text>
+          <rect x="262" y="48" width="230" height="150" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+          <text x="274" y="74" fill="var(--ink)" font-size="14" font-weight="700">10–29 Consented</text>
+          <text x="274" y="100" fill="var(--ink-2)" font-size="13">One acknowledgement.</text>
+          <text x="274" y="120" fill="var(--ink-2)" font-size="13">One follow-up if unbooked.</text>
+          <rect x="508" y="48" width="236" height="150" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+          <text x="520" y="74" fill="var(--ink)" font-size="14" font-weight="700">30+ Ready to book</text>
+          <text x="520" y="100" fill="var(--ink-2)" font-size="13">Nurture stops.</text>
+          <text x="520" y="120" fill="var(--ink-2)" font-size="13">The appointment is the point.</text>
+        </g>
+      </svg>
+    </figure>
+    <p class="note">Illustration of the scoring bands in the specimen. Not measured contacts.</p>
+  </section>
+  <section>
+    <h2>Tech used</h2>
+    <p>HubSpot CRM deal pipeline, contact properties, a numeric lead score and a workflow described as JSON. Delays are specified in Australia/Sydney business days, skipping weekends and NSW public holidays. The JSON does not connect to HubSpot’s API.</p>
+  </section>
+  <section>
+    <h2>Results</h2>
+    <p><span class="tag">Simulated worksheet</span> These rows are assumptions I would take into a discovery workshop. They are not traffic, not a portal export, and not a claim about a clinic’s book.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Grevillea simulated worksheet">
+      <table>
+        <thead>
+          <tr><th scope="col">Assumption</th><th scope="col">What the specimen does with it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>40 enquiries in a month, half without marketing consent</td><td>All 40 get an internal reception task. 20 are eligible for the two-email branch. 20 are not scored and are not emailed.</td></tr>
+          <tr><td>A booked intro is worth more than a form fill</td><td>Form with consent is +10. Booked intro is +30, and the nurture branch is specified to stop.</td></tr>
+          <tr><td>Someone mentions a diagnosis in a free-text box</td><td>Out of scope for this tool. Reception is told to keep clinical detail in the practice system. The specimen has no field for it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>No email in the specimen has been sent. Unsubscribe handling is specified as action within five business days, which is the Spam Act duty, and it is not wired to a suppression list because there is no portal.</p>
+  </section>
+  <section>
+    <h2>On a real engagement</h2>
+    <ol>
+      <li>Confirm the clinic’s privacy policy and where the clinical record actually lives, before any contact is created in HubSpot.</li>
+      <li>Write the form collection notice with them: what is collected, the booking purpose, the separate marketing purpose, and how to get access or correction.</li>
+      <li>Import nothing historical until consent and data quality are checked. A paper book is not implied consent for a newsletter.</li>
+      <li>Build in a sandbox portal, enrol synthetic contacts, and prove the no-consent branch sends zero marketing email.</li>
+      <li>Agree who at reception owns the internal task, and what “qualified” means in their words.</li>
+      <li>Have the message classification looked at before go-live. I can implement the branch. I am not the clinic’s lawyer.</li>
+    </ol>
+  </section>
+  <section id="sample">
+    <h2>Inspect the specimen</h2>
+    <ul class="files">
+      <li><a href="/demos/artifacts/grevillea-movement/README.md">README</a></li>
+      <li><a href="/demos/artifacts/grevillea-movement/pipelines/new-patient-enquiry.json">Pipeline and allowed properties</a></li>
+      <li><a href="/demos/artifacts/grevillea-movement/scoring/lead-score.json">Lead score</a></li>
+      <li><a href="/demos/artifacts/grevillea-movement/workflows/inbound-nurture.spec.json">Workflow spec</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="banner">Demo project / fictional client: built for portfolio demonstration</p>
+    Hemayet Hossain · Sydney · <a href="/demos/">All demos</a> · <a href="/">Portfolio</a>
+  </div>
+</footer>
+</body>
+</html>

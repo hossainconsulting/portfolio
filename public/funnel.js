@@ -24,7 +24,7 @@
       })
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (r) {
-        if (r.ok) { location.href = "/thanks"; return; }
+        if (r.ok && r.j?.ok === true) { location.href = "/thanks"; return; }
         throw new Error(r.j.error || "failed");
       })
       .catch(function (err) {

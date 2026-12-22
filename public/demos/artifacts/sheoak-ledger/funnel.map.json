@@ -1,0 +1,40 @@
+{
+  "specimen": "portfolio-demo",
+  "label": "Demo project / fictional client: built for portfolio demonstration",
+  "client": "Sheoak Ledger",
+  "client_status": "fictional",
+  "place": "Parramatta, NSW, Australia",
+  "tool": "ClickFunnels",
+  "published_in_clickfunnels": false,
+  "collects_email_on_this_site": false,
+  "steps": [
+    {
+      "page": "opt-in",
+      "file": "pages/opt-in.md",
+      "purpose": "Offer the job-costing sheet. Consent checkbox starts unchecked."
+    },
+    {
+      "page": "thank-you",
+      "file": "pages/thank-you.md",
+      "purpose": "Deliver the sheet on the page. Do not claim a consult is booked."
+    },
+    {
+      "page": "sheet",
+      "file": "pages/job-costing-sheet.md",
+      "purpose": "The lead magnet itself, so a reviewer can read what was promised."
+    },
+    {
+      "page": "consult-offer",
+      "file": "pages/consult-offer.md",
+      "purpose": "One follow-up email specimen, sent only after the unchecked box was ticked."
+    }
+  ],
+  "fields_if_this_were_live": ["first_name", "email", "trade", "suburb", "consent_checkbox"],
+  "not_collected": ["tax file number", "client list", "bank details", "employee pay"],
+  "planning_worksheet": {
+    "label": "Assumptions, not measured results",
+    "if_page_views": 100,
+    "assumed_opt_in_rate": "This demo does not state a rate. A real engagement would measure it after traffic exists.",
+    "success_for_the_build": "The sheet matches the promise, the checkbox is unchecked by default, and no consult is marked booked until a time is chosen."
+  }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stringybark Cooling — GoHighLevel demo — Hemayet Hossain</title>
+<meta name="description" content="Fictional Blacktown air-conditioning business. A GoHighLevel snapshot specimen with missed-call text-back, booking and review requests. Demo project, not a client.">
+<link rel="canonical" href="https://portfolio.hossainconsulting.com/demos/stringybark-cooling/">
+<link rel="stylesheet" href="/demos/demos.css">
+<script src="/site-tracking.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="banner">Demo project / fictional client: built for portfolio demonstration</p>
+    <div class="eyebrow">GoHighLevel · Fictional home services · Blacktown, NSW</div>
+    <h1>Stringybark Cooling</h1>
+    <p class="sub">An air-conditioning business misses calls while the techs are on a roof. The owner wants a text back, a way to book a quote visit, and a review request after the job — without texting people who never asked.</p>
+    <div class="links">
+      <a href="/demos/">All demos</a>
+      <a href="/">Portfolio</a>
+      <a href="#sample">Inspect the snapshot</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>The challenge</h2>
+    <ul>
+      <li>Missed calls become lost quote visits. A text back is useful only if it is one message, from the business they just called, with a way to say stop.</li>
+      <li>A review request sent to every missed call is the wrong trigger. The job has not happened, and they have not agreed to a review message.</li>
+      <li>An agency snapshot that is imported with a live number and an activated workflow is already in production. This one is a specimen on a page.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>What was built</h2>
+    <p>A GoHighLevel snapshot specification: pipeline, calendar, custom fields, two workflows and the SMS copy. <code>imported</code> is false. No sub-account was created and no phone number was bought.</p>
+    <ul>
+      <li><strong>Pipeline.</strong> New missed call, Booking link sent, Visit booked, Quote given, Job booked, Job done, Lost.</li>
+      <li><strong>Calendar.</strong> Quote visit, 60 minutes, Monday to Friday 08:00–17:00 Australia/Sydney, Blacktown service area. No live embed.</li>
+      <li><strong>Fields.</strong> Marketing consent and review consent default off. Stop requested is its own flag. Job completed at is required before a review workflow can be eligible.</li>
+      <li><strong>Missed-call text-back.</strong> One SMS. It names Stringybark Cooling and Blacktown, offers YES for a single booking link, and offers STOP. It does not start a drip.</li>
+      <li><strong>Review request.</strong> Fires only when the stage is Job done, review consent is true, a completion time is set, and stop has not been requested. Delay is the next business morning at 11:00, skipping weekends and NSW public holidays.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>How a missed call is handled</h2>
+    <ol class="flow" aria-label="Stringybark missed-call flow">
+      <li><strong>1. Missed call</strong><span>The number is checked against stop and the suppression list before any send.</span></li>
+      <li><strong>2. One text</strong><span>Specimen copy below. A YES reply is specified to return one booking link, not a newsletter.</span></li>
+      <li><strong>3. Quote visit</strong><span>60 minutes on the Blacktown calendar. The address is kept for the visit, not copied into the review text.</span></li>
+      <li><strong>4. Job done</strong><span>A person marks the job complete. The review workflow does not infer completion from a missed call.</span></li>
+      <li><strong>5. Review, if they asked</strong><span>Separate consent. STOP still works. No second campaign is attached.</span></li>
+    </ol>
+    <div class="specimen">
+      <p class="who">SMS specimen · missed call · not sent</p>
+      <p>Stringybark Cooling (Blacktown). Sorry we missed your call. Reply YES and we will text one link to book a quote visit, Mon–Fri 8am–5pm Sydney time. Reply STOP to opt out.</p>
+    </div>
+    <div class="specimen">
+      <p class="who">SMS specimen · review · not sent · requires job done and review consent</p>
+      <p>Stringybark Cooling (Blacktown). You asked us to send a review link after the job. Here it is: a real engagement would put the client’s review link here. Reply STOP to opt out. We will not text you about anything else because of this message.</p>
+    </div>
+    <figure class="figure">
+      <svg viewBox="0 0 760 180" role="img" aria-labelledby="sb-title">
+        <title id="sb-title">Illustrated phone message for the fictional cooling business. Not a GoHighLevel screenshot.</title>
+        <rect width="760" height="180" rx="8" fill="var(--sunk)"/>
+        <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+          <rect x="180" y="24" width="400" height="132" rx="16" fill="var(--surface)" stroke="var(--rule)"/>
+          <text x="200" y="52" fill="var(--ink-3)" font-size="12">Messages · illustration</text>
+          <text x="200" y="78" fill="var(--ink)" font-size="13">Stringybark Cooling (Blacktown).</text>
+          <text x="200" y="98" fill="var(--ink)" font-size="13">Sorry we missed your call.</text>
+          <text x="200" y="118" fill="var(--ink-2)" font-size="13">Reply YES for one booking link.</text>
+          <text x="200" y="138" fill="var(--ink-2)" font-size="13">Reply STOP to opt out.</text>
+        </g>
+      </svg>
+    </figure>
+    <p class="note">Illustration of the specimen SMS. Not a handset screenshot and not a delivered message.</p>
+  </section>
+  <section>
+    <h2>Tech used</h2>
+    <p>GoHighLevel snapshot structure: pipeline, calendar, custom values as fields, and two workflows described in JSON plus plain-text message files. No API key, no location id, no purchased number. Message classification under the Spam Act 2003 would be confirmed before activation. The missed-call text is written as a reply to their call, and it still carries identity and STOP because the booking link is commercial.</p>
+  </section>
+  <section>
+    <h2>Results</h2>
+    <p><span class="tag">Design targets</span> Not measured. No calls were placed and no SMS was delivered.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Stringybark design targets">
+      <table>
+        <thead>
+          <tr><th scope="col">Target</th><th scope="col">How the specimen holds it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A missed call gets one text, not a sequence</td><td>The missed-call workflow lists a single send and says it does not start a drip.</td></tr>
+          <tr><td>STOP sticks</td><td><code>stop_requested</code> suppresses both workflows.</td></tr>
+          <tr><td>Reviews follow finished work</td><td>Trigger requires stage Job done, review consent, and a completion timestamp.</td></tr>
+          <tr><td>The home address stays off the review text</td><td>The review specimen has no address field. The calendar holds the visit detail.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section>
+    <h2>On a real engagement</h2>
+    <ol>
+      <li>Use their legal name, ABN and a number they control. I will not invent an ABN or buy a number inside a portfolio demo.</li>
+      <li>Import the snapshot into a sub-account that cannot send, and read every workflow’s status before adding a number.</li>
+      <li>Place test calls from my own phone. Confirm one SMS, YES returns one link, and STOP blocks the review workflow later.</li>
+      <li>Agree the service area in suburbs, the visit length, and who marks Job done. A tech in the van should not have to edit a campaign to do it.</li>
+      <li>Keep quote addresses out of marketing messages, and agree how long a lost-quote address is retained.</li>
+      <li>Switch the workflows on only after those tests, in writing.</li>
+    </ol>
+  </section>
+  <section id="sample">
+    <h2>Inspect the snapshot</h2>
+    <ul class="files">
+      <li><a href="/demos/artifacts/stringybark-cooling/README.md">README</a></li>
+      <li><a href="/demos/artifacts/stringybark-cooling/snapshot.spec.json">Snapshot spec</a></li>
+      <li><a href="/demos/artifacts/stringybark-cooling/messages/missed-call.txt">Missed-call copy</a></li>
+      <li><a href="/demos/artifacts/stringybark-cooling/messages/review-request.txt">Review-request copy</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="banner">Demo project / fictional client: built for portfolio demonstration</p>
+    Hemayet Hossain · Sydney · <a href="/demos/">All demos</a> · <a href="/">Portfolio</a>
+  </div>
+</footer>
+</body>
+</html>

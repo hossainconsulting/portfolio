@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quote_Needs_Amount</fullName>
+    <active>true</active>
+    <description>A quote-open enquiry needs a positive AUD amount so the office is not chasing a blank quote.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Stage__c, &quot;Quote open&quot;), OR(ISBLANK(Quote_Amount__c), Quote_Amount__c &lt;= 0))</errorConditionFormula>
+    <errorDisplayField>Quote_Amount__c</errorDisplayField>
+    <errorMessage>Enter a quote amount greater than zero before this enquiry can sit at Quote open.</errorMessage>
+</ValidationRule>

@@ -43,7 +43,8 @@
       "@type": "Person",
       "@id": "https://portfolio.hossainconsulting.com/#person",
       "name": "Hemayet Hossain",
-      "url": "https://portfolio.hossainconsulting.com/",
+      "url": "https://hemayethossain.com/",
+      "mainEntityOfPage": "https://portfolio.hossainconsulting.com/",
       "image": "https://portfolio.hossainconsulting.com/og.png",
       "description": "Salesforce Administrator and CRM support candidate seeking a first paid Salesforce or IT role. Four Salesforce certifications and self-directed simulations; forward deployed engineering is a longer-term goal.",
       "address": {
@@ -358,7 +359,9 @@
       <a href="https://www.linkedin.com/in/hemayethossain/" rel="me">Personal LinkedIn</a>
       <a href="https://www.linkedin.com/company/hossain-consulting">Agency LinkedIn</a>
       <a href="https://www.instagram.com/hossainconsulting/">Agency Instagram</a>
+      <a href="https://hemayethossain.com">hemayethossain.com</a>
       <a href="https://hossainconsulting.com">hossainconsulting.com</a>
+      <a href="/demos/">Platform demos</a>
       <a href="/links">All links</a>
     </div>
   </div>
@@ -388,7 +391,9 @@
       <strong>These are simulations, not client work.</strong> SunRise Solar
       Solutions, Meridian Field Services, TradeLink Group, Meridian Appliance
       Care, Coastline Retail Group, Ironbark Industrial Supply and Kurrajong
-      Energy are fictional companies. Every scenario, stakeholder and record is
+      Energy are fictional companies. So are the five platform demos:
+      Coppergum Plumbing, Grevillea Movement Clinic, Spinifex Practice Coaching,
+      Stringybark Cooling and Sheoak Ledger. Every scenario, stakeholder and record is
       invented for the purpose of developing and evidencing implementation skill.
     </p>
     <p>
@@ -445,7 +450,7 @@
 
   <details>
     <summary>Have you done paid Salesforce work?</summary>
-    <p>No. I'm looking for my first paid Salesforce or IT role. The projects on this page are self-directed simulations in my own orgs, with fictional companies, and I haven't completed a paid client engagement.</p>
+    <p>No. I'm looking for my first paid Salesforce or IT role. The projects on this page are self-directed simulations in my own orgs, with fictional companies, and I haven't completed a paid client engagement. The <a href="/demos/">five platform demos</a> are the same kind of exercise: invented businesses, labelled “Demo project / fictional client: built for portfolio demonstration”, with sample configuration in the repository. The figures on those pages are design targets or simulated illustrations.</p>
   </details>
 
   <details>
@@ -456,7 +461,7 @@
 
   <details>
     <summary>What Salesforce work can I look at right now?</summary>
-    <p>The public <a href="https://github.com/hossainconsulting/salesforce-user-lifecycle-sop">User Lifecycle SOP</a>, and SunRise Solar Solutions, which is in progress. Its 7 September 2026 record covers duplicate-pair assessments, a partial Contact merge and interim custodianship of 666 Opportunities. SunRise evidence is private; email me for a walkthrough.</p>
+    <p>The public <a href="https://github.com/hossainconsulting/salesforce-user-lifecycle-sop">User Lifecycle SOP</a>, the <a href="/demos/coppergum-plumbing/">Coppergum Plumbing</a> Salesforce sample (a fictional plumber, with the Apex and object metadata in this repository), and SunRise Solar Solutions, which is in progress. Its 7 September 2026 record covers duplicate-pair assessments, a partial Contact merge and interim custodianship of 666 Opportunities. SunRise evidence is private; email me for a walkthrough. Coppergum was not deployed to an org for the page, so it is a source sample rather than a test run.</p>
   </details>
 
   <details>
@@ -477,7 +482,7 @@
 
   <details>
     <summary>What's in your home lab?</summary>
-    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. The Ansible track is planned.</p>
+    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P04 of 12 are done, and the rest is still planned.</p>
     <p class="src"><a href="#home-lab">See the home lab →</a></p>
   </details>
 
@@ -563,14 +568,15 @@
 <section id="evidence">
   <h2>Where each skill is applied</h2>
   <p class="tally">Review the public evidence and dated status below. Private evidence is available for discussion on request. These examples do not establish current org state or a deployed service.</p>
-  <div style="overflow-x:auto">
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Evidence by skill">
   <table>
     <thead><tr><th>Capability</th><th>Evidence to open</th><th>Status boundary</th></tr></thead>
     <tbody>
       <tr><td>Salesforce administration</td><td><a href="#sunrise">SunRise status and evidence requests</a></td><td>Private project evidence; historical progress and limitations are described below.</td></tr>
+      <tr><td>Platform demos</td><td><a href="/demos/">Five fictional client case studies</a></td><td>Portfolio demonstration only. Each page is labelled as a fictional client. Metrics are design targets or simulated illustrations, not paid delivery.</td></tr>
       <tr><td>Agent design</td><td><a href="/service-agent-patterns">Service-agent pattern library</a></td><td>Written analysis; implementation and compliance decisions remain separate.</td></tr>
       <tr><td>Claude API and tool use</td><td><a href="https://github.com/hossainconsulting/portfolio/blob/main/src/index.js">Worker source</a></td><td>Source present; live model, lead delivery and launch controls require verification.</td></tr>
-      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/portfolio/tree/main/learning/ansible-linux">Curriculum and starter playbooks</a></td><td>Planned learning track; all twelve modules marked Not started.</td></tr>
+      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P04 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
     </tbody>
   </table>
   </div>
@@ -737,6 +743,77 @@
   </div>
 </section>
 
+<section id="platform-demos">
+  <h2>Platform demos</h2>
+  <p class="tally">Five fictional Australian businesses, one for each platform I am prepared to set up. <strong>Demo project / fictional client: built for portfolio demonstration.</strong> Not paid work, and not a measured client result.</p>
+
+  <div class="proj">
+    <div class="proj-hd">
+      <h3>Coppergum Plumbing</h3>
+      <span class="status queued">Demo · fictional</span>
+    </div>
+    <div class="cert">Salesforce · Marrickville plumber</div>
+    <p>Lead-to-job sample: custom object, validation rules, a draft Flow and an Apex class that creates internal tasks. No customer email or SMS. The test class is in the repository and was not run in an org for this page.</p>
+    <div class="foot">
+      <span>Demo project / fictional client: built for portfolio demonstration</span>
+      <a href="/demos/coppergum-plumbing/">case study →</a>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-hd">
+      <h3>Grevillea Movement Clinic</h3>
+      <span class="status queued">Demo · fictional</span>
+    </div>
+    <div class="cert">HubSpot · Leichhardt physiotherapy</div>
+    <p>Inbound pipeline and lead scoring. Marketing email only with consent. Clinical notes and Medicare numbers are kept out of the marketing tool on purpose.</p>
+    <div class="foot">
+      <span>Demo project / fictional client: built for portfolio demonstration</span>
+      <a href="/demos/grevillea-movement/">case study →</a>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-hd">
+      <h3>Spinifex Practice Coaching</h3>
+      <span class="status queued">Demo · fictional</span>
+    </div>
+    <div class="cert">ScalePlus · PipeLeads · Sydney coach</div>
+    <p>Enquiry follow-up spec that reminds the record owner. The enquirer is emailed only when consent is recorded. The workflow is specified as off, and it was not activated in a workspace.</p>
+    <div class="foot">
+      <span>Demo project / fictional client: built for portfolio demonstration</span>
+      <a href="/demos/spinifex-coaching/">case study →</a>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-hd">
+      <h3>Stringybark Cooling</h3>
+      <span class="status queued">Demo · fictional</span>
+    </div>
+    <div class="cert">GoHighLevel · Blacktown air conditioning</div>
+    <p>Snapshot specimen for a missed-call text-back, a quote-visit calendar and a review request after a finished job. No number was purchased and no message was sent.</p>
+    <div class="foot">
+      <span>Demo project / fictional client: built for portfolio demonstration</span>
+      <a href="/demos/stringybark-cooling/">case study →</a>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-hd">
+      <h3>Sheoak Ledger</h3>
+      <span class="status queued">Demo · fictional</span>
+    </div>
+    <div class="cert">ClickFunnels · Parramatta bookkeeping</div>
+    <p>Lead magnet to one consult email. The consent box is unchecked, the 12-point sheet is in the repository, and this site does not collect addresses.</p>
+    <div class="foot">
+      <span>Demo project / fictional client: built for portfolio demonstration</span>
+      <a href="/demos/sheoak-ledger/">case study →</a>
+    </div>
+  </div>
+  <p><a href="/demos/">All five demos, with the build notes →</a></p>
+</section>
+
 <section>
   <h2>AI engineering</h2>
   <p class="tally">Planned tools for trades and home-services workflows,
@@ -843,8 +920,9 @@
     </div>
     <div class="cert">Red Hat Enterprise Linux 9 · Linux administration, studying for RHCE</div>
     <p>Red Hat Linux administration projects and practice towards the Red Hat
-    Certified Engineer exam. I don't hold the certification; exercises are not
-    published yet.</p>
+    Certified Engineer exam. I don't hold the certification. Published work
+    from this machine is <a href="#linux-automation-lab">Linux Automation Lab</a>,
+    a self-directed lab: P01 through P04 of 12 are done.</p>
   </div>
 
   <div class="proj">
@@ -870,29 +948,123 @@
   </div>
 </section>
 
-<section>
+<section id="infrastructure">
   <h2>Infrastructure</h2>
-  <p class="tally">What everything above runs on. A learning track rather than a
-  simulated engagement: Linux by hand first, then Ansible to make it repeatable.</p>
+  <p class="tally">Self-directed Linux and Ansible practice on my own hardware.
+  Not paid client work. Four ticket-style projects are done; eight are still planned.</p>
 
-  <div class="proj">
+  <div class="proj" id="linux-automation-lab">
     <div class="proj-hd">
-      <h3>Ansible with Linux</h3>
-      <span class="status wip">Planned</span>
+      <h3>Linux Automation Lab</h3>
+      <span class="status wip">In progress</span>
     </div>
-    <div class="cert">Linux administration · Ansible</div>
+    <div class="cert">Self-directed lab project · RHEL 9 · ansible-core 2.14 · RHCE (EX294) not yet passed</div>
     <p>
-      A planned twelve-module curriculum across a four-VM lab — two Ubuntu web hosts and a Rocky
-      Linux database host, so every playbook has to cope with two package
-      managers. Users, permissions, <code>systemd</code> and SSH hardening done
-      manually before any of it is automated; then inventory, idempotent
-      playbooks, templates and handlers, roles, Vault, and a full lab rebuilt
-      from a blank VM in one command. The planned modules will each end with a note recording
-      what broke, not what the documentation says.
+      VirtualBox linked clones on the internal network 192.168.56.0/24.
+      The control node is rhce-dev (192.168.56.10). node1 is the proxy
+      (192.168.56.11). node2 and node3 are web servers (192.168.56.12 and
+      192.168.56.13). I'm working toward Red Hat RHCE (EX294). I haven't
+      passed the exam and I don't hold the certification.
+    </p>
+    <p>
+      <strong>P01, completed December 2026 — Stand up the managed-node estate.</strong>
+      Written as simulated ticket TKT-101 for Northside Logistics, a fictional
+      company. I built three managed nodes from clones and gave each a unique
+      hostname, machine-id, SSH host keys and static IP, plus a dedicated lab
+      SSH key. Inventory groups are <code>proxy</code>, <code>webservers</code>
+      and <code>prod</code> (the parent group). A bootstrap playbook creates an
+      <code>ansible</code> service account with key login and a sudoers drop-in
+      checked with <code>visudo</code>. A second run was idempotent
+      (<code>changed=0</code>). The nodes were snapshotted. The runbook and
+      the ticket are in <code>docs/</code> in the lab repository.
+    </p>
+    <p>
+      <strong>What broke (P01).</strong> Cloned VMs inherited NAT port-forward rules.
+      That caused an SSH port clash, reported as "Connection reset", on the
+      control node until the duplicate rules were removed. Running per-node
+      commands on the wrong node gave two nodes the same identity. Checking
+      the hostname first fixed that.
+    </p>
+    <p>
+      <strong>P02, completed December 2026 — Baseline host hardening and time sync.</strong>
+      Written as simulated ticket TKT-102 for Northside Logistics. Applies
+      <code>rhel-system-roles.timesync</code> and a reusable
+      <code>base_hardening</code> role across <code>prod</code>
+      (<code>node1</code>–<code>node3</code>) for SELinux enforcing mode,
+      <code>firewalld</code>, a validated SSH hardening drop-in
+      (<code>/etc/ssh/sshd_config.d/01-hardening.conf</code> checked with
+      <code>sshd -t</code> before saving, prefixed <code>01-</code> to precede
+      <code>50-redhat.conf</code>), and a managed MOTD banner. Dry-run and apply
+      completed cleanly (<code>changed=5</code> per host), a second run was
+      idempotent (<code>changed=0</code>), and a read-only verification playbook
+      (<code>playbooks/p02-verify.yml</code>) passed all assertions on all three
+      nodes.
+    </p>
+    <p>
+      <strong>What broke (P02).</strong> Linked clones inherited the control
+      node's RHSM consumer identity; when <code>rhce-dev</code> rotated its
+      entitlement certificate, <code>dnf</code> on <code>node1</code>–<code>node3</code>
+      returned HTTP 403 from <code>cdn.redhat.com</code>. Running
+      <code>subscription-manager refresh</code> restored valid entitlement
+      certificates on all three nodes without affecting <code>rhce-dev</code>,
+      and per-node re-registration is documented in the P02 runbook.
+    </p>
+    <p>
+      <strong>P03, completed December 2026 — Load-balanced web tier behind HAProxy.</strong>
+      Written as simulated ticket TKT-103 for Northside Logistics. Deploys
+      Apache (<code>httpd</code>) via <code>roles/webserver</code> on
+      <code>node2</code> and <code>node3</code> with host-identifying pages and
+      a <code>/healthz</code> endpoint, fronted by HAProxy via
+      <code>roles/haproxy_lb</code> on <code>node1</code> with
+      <code>haproxy -c</code> config validation, round-robin balancing, HTTP
+      health checks, <code>firewalld</code> rules, and SELinux enforcing with
+      <code>haproxy_connect_any</code> enabled. Rerun was idempotent
+      (<code>changed=0</code> across all three nodes), and
+      <code>playbooks/p03-verify.yml</code> plus live <code>curl</code> checks
+      confirmed HTTP 200 responses alternating between <code>node2</code> and
+      <code>node3</code> through <code>192.168.56.11</code>.
+    </p>
+    <p>
+      <strong>What broke (P03).</strong> <code>httpd</code> inherited from the
+      <code>clean-base</code> clone was already bound to <code>0.0.0.0:80</code>
+      on <code>node1</code>, preventing HAProxy from starting
+      (<code>Address already in use</code>), and RHEL 9's systemd unit already
+      supplies a PID file. Updating <code>roles/haproxy_lb</code> to stop and
+      disable conflicting <code>httpd</code> on proxy hosts, removing the
+      redundant <code>pidfile</code> directive, and placing P03 group vars under
+      <code>inventory/group_vars/</code> resolved both issues cleanly.
+    </p>
+    <p>
+      <strong>P04, completed December 2026 — Users, groups, least-privilege sudo, and Ansible Vault.</strong>
+      Written as simulated ticket TKT-104 for Northside Logistics. Uses
+      <code>roles/users_sudo</code> and an AES256 Ansible Vault file
+      (<code>vars/p04-vault.yml</code>, with <code>.vault_pass</code> kept local
+      and gitignored) to manage four operational groups (GIDs 3001–3004), four
+      user accounts (UIDs 3101–3104) with Vault-sourced SHA-512 password hashes
+      under <code>no_log: true</code>, offboarded account removal,
+      <code>visudo</code>-validated role-scoped sudoers drop-ins
+      (<code>20-opsadmin</code>, <code>30-webops</code> on
+      <code>webservers</code>, <code>30-proxyops</code> on <code>proxy</code>),
+      and SGID ops directory <code>/srv/northside/ops</code>
+      (<code>2775</code>). Apply was idempotent (<code>changed=0</code> on
+      rerun), and read-only <code>playbooks/p04-verify.yml</code> passed all 12
+      tasks per host without requiring the Vault password.
+    </p>
+    <p>
+      <strong>What broke (P04).</strong> Running nine VirtualBox VMs on the
+      laptop during a <code>--live</code> snapshot wedged <code>node3</code> in
+      <code>livesnapshotting</code> and stalled <code>node1</code> on a warm
+      reset. Saving state on the five non-RHCE VMs, cold-booting
+      <code>node1</code> and <code>node3</code>, and switching to offline
+      snapshots resolved the contention cleanly.
+    </p>
+    <p>
+      Eight ticket-style projects are still planned, including storage,
+      monitoring, CI and containers.
     </p>
     <div class="foot">
-      <span>12 modules · 4 hosts</span>
-      <a href="https://github.com/hossainconsulting/portfolio/tree/main/learning/ansible-linux">learning track →</a>
+      <span>4 of 12 ticket-style projects</span>
+      <a href="https://github.com/hossainconsulting/linux-automation-lab">repository →</a>
     </div>
   </div>
 </section>
@@ -959,6 +1131,7 @@
     <a href="https://www.reddit.com/user/hossainconsulting/" rel="me">Reddit (agency)</a> ·
     <a href="https://www.reddit.com/user/hemayetAI/" rel="me">Reddit (personal)</a> ·
     <a href="/links">all links</a> ·
+    <a href="https://hemayethossain.com">Personal site</a> ·
     <a href="mailto:hemayet@hemayethossain.com">Recruitment enquiries</a> ·
     <a href="https://hossainconsulting.com">Agency enquiries</a> ·
     <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/unsubscribe">Unsubscribe</a><br>

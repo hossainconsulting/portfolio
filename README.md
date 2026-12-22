@@ -49,6 +49,7 @@ a Worker endpoint for the proposed CONCIERGE widget. There is no frontend
 build step; the Worker uses the Anthropic SDK.
 
 - `public/index.html` — portfolio homepage.
+- [public/demos](public/demos) — five fictional platform case studies and the files behind them. A Git commit does not publish them; deployment stays the manual Wrangler step below.
 - [public/links.html](public/links.html) — `/links` website, evidence and social-profile hub; Wrangler also redirects `/links/` and `/links.html` to `/links`.
 - [public/writing](public/writing) — standalone articles and local images; each article carries its own inline styles.
 - [public/service-agent-patterns.html](public/service-agent-patterns.html) — service-agent pattern library, linked from the Meridian Appliance Care card at `/service-agent-patterns`; live routing awaits release verification.
@@ -203,8 +204,27 @@ SunRise Solar Solutions, Meridian Field Services, TradeLink Group,
 Meridian Appliance Care, Coastline Retail Group, Ironbark Industrial
 Supply and Kurrajong Energy are fictional companies.
 
+The platform demos at [public/demos](public/demos) are a separate set of
+fictional businesses, one per offered platform: Coppergum Plumbing
+(Salesforce), Grevillea Movement Clinic (HubSpot), Spinifex Practice
+Coaching (ScalePlus / PipeLeads), Stringybark Cooling (GoHighLevel) and
+Sheoak Ledger (ClickFunnels). Each page is labelled “Demo project /
+fictional client: built for portfolio demonstration”. Sample metadata,
+workflow specs and funnel copy live under `public/demos/artifacts/`.
+Figures on those pages are design targets or simulated illustrations.
+The Coppergum Apex sample was not deployed or test-run for the page.
+A private Developer Edition rehearsal of a similar internal-task pattern
+reported 11 passing tests on 8 December 2026; that rehearsal is not the
+public Coppergum package and is not republished here.
+
 Home Services AI is a self-directed AI engineering project.
 In-progress and queued work must not be presented as completed delivery.
+
+Linux Automation Lab is a self-directed lab project, not paid work.
+Northside Logistics, named on simulated tickets TKT-101 through TKT-104, is a fictional company.
+P01 through P04 of 12 planned ticket-style projects were completed in December 2026.
+The RHCE (EX294) exam is not passed. The public repository is
+[hossainconsulting/linux-automation-lab](https://github.com/hossainconsulting/linux-automation-lab).
 
 No real customer data is used in these portfolio simulations.
 
@@ -231,6 +251,11 @@ writing and documentation. Commits it co-authored carry a
 repository work under Hemayet Hossain's direction, including day-to-day operations,
 schedules, outreach, site checks and reporting.
 
+**Google Antigravity** is also credited as an AI-assisted contributor (Chief of Platform & Integration)
+for authorised repository work under Hemayet Hossain's direction, including cross-VM and MCP
+integrations, cloud platform orchestration, browser verification, and project-based Architect
+skills development.
+
 Hemayet Hossain remains the project owner and decision-maker. These credits do
 not represent separate GitHub accounts or collaborator invitations, and do
 not change existing authorship, licensing or project completion claims.
@@ -241,9 +266,24 @@ not change existing authorship, licensing or project completion claims.
 
 The source includes [public/links.html](public/links.html), a social preview image, robots.txt, sitemap.xml and an IndexNow verification file. Homepage canonical, social preview and structured-data markup are source configuration, not evidence of deployment, indexing, account ownership or search-engine verification. Account registrations and publication require separate authorised work.
 
-## Learning tracks
+## Linux Automation Lab
 
-[learning/ansible-linux](learning/ansible-linux) contains the planned twelve-module Ansible with Linux curriculum, lab inventory and starter playbooks. All modules are recorded as Not started. These files are repository learning material; the configured static asset directory is public/, so learning/ is not uploaded as site assets.
+The current lab is the public repository
+[hossainconsulting/linux-automation-lab](https://github.com/hossainconsulting/linux-automation-lab):
+RHEL 9, ansible-core 2.14, and VirtualBox linked clones on 192.168.56.0/24,
+working toward RHCE (EX294). The exam is not passed. P01 ("Stand up the
+managed-node estate", TKT-101), P02 ("Baseline host hardening and time sync",
+TKT-102), P03 ("Load-balanced web tier behind HAProxy", TKT-103), and P04
+("Users, groups, least-privilege sudo, and Ansible Vault", TKT-104) of 12 were
+completed in December 2026 as simulated tickets for fictional Northside
+Logistics. The homepage
+Infrastructure card is the portfolio entry.
+
+[learning/ansible-linux](learning/ansible-linux) used to hold a separate
+planned curriculum (Ubuntu and Rocky hosts, twelve modules, all recorded as
+Not started). That curriculum was not started. The folder now points at the
+public lab. Those files are not site assets: the static asset directory is
+`public/`.
 
 ## Recruiter evidence navigation
 

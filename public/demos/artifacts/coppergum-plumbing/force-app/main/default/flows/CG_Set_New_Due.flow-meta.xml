@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>Portfolio demo, draft only, for the fictional Coppergum Plumbing client. On create, if New Due is empty, set it four hours ahead. This is a raw offset. It does not skip evenings, weekends or NSW public holidays, and it sends no message.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>FourHoursFromNow</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW() + (4/24)</expression>
+    </formulas>
+    <interviewLabel>CG Set New Due {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CG Set New Due</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Set_New_Due</name>
+        <label>Set new-enquiry due</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>New_Due__c</field>
+            <value>
+                <elementReference>FourHoursFromNow</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_New_Due</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>New_Due__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>CG_Enquiry__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>
