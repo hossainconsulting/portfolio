@@ -38,5 +38,6 @@ Supporting files: `desktop-card-top.png`, `desktop-p06.png`, `desktop-faq.png`, 
 - P06 playbooks were not executed here. Idempotency, live grow, reboot, and remount results are the published lab record.
 - Dark mode was not screenshotted. No CSS changed.
 - The GitHub repository link was present in the rendered card; the browser did not complete a click-through onto GitHub.
+- The repository has no GitHub Actions workflows. No CI checks were reported for this branch.
 
-Related issue/PR: pending pull request against `main`. Do not merge until Hemayet reviews.
+Related issue/PR: https://github.com/hossainconsulting/portfolio/pull/63 — not merged. Commit `0a9c2dc75da92d1db8b99db9fd7c7aad9c59565c` on `cursor/linux-automation-lab-p06-f5b4`.
