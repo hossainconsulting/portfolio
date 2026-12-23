@@ -482,7 +482,7 @@
 
   <details>
     <summary>What's in your home lab?</summary>
-    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P04 of 12 are done, and the rest is still planned.</p>
+    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P05 of 12 are done, and the rest is still planned.</p>
     <p class="src"><a href="#home-lab">See the home lab →</a></p>
   </details>
 
@@ -576,7 +576,7 @@
       <tr><td>Platform demos</td><td><a href="/demos/">Five fictional client case studies</a></td><td>Portfolio demonstration only. Each page is labelled as a fictional client. Metrics are design targets or simulated illustrations, not paid delivery.</td></tr>
       <tr><td>Agent design</td><td><a href="/service-agent-patterns">Service-agent pattern library</a></td><td>Written analysis; implementation and compliance decisions remain separate.</td></tr>
       <tr><td>Claude API and tool use</td><td><a href="https://github.com/hossainconsulting/portfolio/blob/main/src/index.js">Worker source</a></td><td>Source present; live model, lead delivery and launch controls require verification.</td></tr>
-      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P04 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
+      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P05 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104 and TKT-204 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
     </tbody>
   </table>
   </div>
@@ -922,7 +922,7 @@
     <p>Red Hat Linux administration projects and practice towards the Red Hat
     Certified Engineer exam. I don't hold the certification. Published work
     from this machine is <a href="#linux-automation-lab">Linux Automation Lab</a>,
-    a self-directed lab: P01 through P04 of 12 are done.</p>
+    a self-directed lab: P01 through P05 of 12 are done.</p>
   </div>
 
   <div class="proj">
@@ -951,7 +951,7 @@
 <section id="infrastructure">
   <h2>Infrastructure</h2>
   <p class="tally">Self-directed Linux and Ansible practice on my own hardware.
-  Not paid client work. Four ticket-style projects are done; eight are still planned.</p>
+  Not paid client work. Five ticket-style projects are done; seven are still planned.</p>
 
   <div class="proj" id="linux-automation-lab">
     <div class="proj-hd">
@@ -1059,11 +1059,33 @@
       snapshots resolved the contention cleanly.
     </p>
     <p>
-      Eight ticket-style projects are still planned, including storage,
+      <strong>P05, completed December 2026 — Service desk user lifecycle (onboarding and leaver).</strong>
+      Written as simulated ticket TKT-204 for Northside Logistics. Onboards
+      <code>alice</code>, <code>bob</code>, and <code>chen</code> on
+      <code>webservers</code> (<code>node2</code> and <code>node3</code>) in
+      group <code>servicedesk</code> with
+      <code>playbooks/p05-onboarding.yml</code> and demo public keys in
+      <code>playbooks/files/keys/</code> (no private keys in git). Accounts
+      use a 90-day maximum password age and
+      <code>visudo -cf</code>-validated <code>httpd</code>-only sudo. The
+      leaver playbook <code>playbooks/p05-leaver.yml</code> is audit-safe:
+      it locks the password, expires the account, and removes the SSH key
+      while keeping <code>/home/chen</code>. Verified on both web servers:
+      <code>chage -l alice</code> showed the 90-day maximum,
+      <code>sudo -l -U alice</code> showed <code>httpd</code>-only sudo,
+      both playbooks were idempotent (<code>changed=0</code> on rerun), and
+      after the leaver play <code>chen</code> had account expiry
+      <code>Jan 02, 1970</code> and <code>0</code> lines in
+      <code>authorized_keys</code>. The runbook is
+      <code>docs/runbooks/p05-user-lifecycle.md</code> and the ticket is
+      <code>docs/tickets/TKT-204.md</code>.
+    </p>
+    <p>
+      Seven ticket-style projects are still planned, including storage,
       monitoring, CI and containers.
     </p>
     <div class="foot">
-      <span>4 of 12 ticket-style projects</span>
+      <span>5 of 12 ticket-style projects</span>
       <a href="https://github.com/hossainconsulting/linux-automation-lab">repository →</a>
     </div>
   </div>

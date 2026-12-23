@@ -221,8 +221,8 @@ Home Services AI is a self-directed AI engineering project.
 In-progress and queued work must not be presented as completed delivery.
 
 Linux Automation Lab is a self-directed lab project, not paid work.
-Northside Logistics, named on simulated tickets TKT-101 through TKT-104, is a fictional company.
-P01 through P04 of 12 planned ticket-style projects were completed in December 2026.
+Northside Logistics, named on simulated tickets TKT-101 through TKT-104 and TKT-204, is a fictional company.
+P01 through P05 of 12 planned ticket-style projects were completed in December 2026.
 The RHCE (EX294) exam is not passed. The public repository is
 [hossainconsulting/linux-automation-lab](https://github.com/hossainconsulting/linux-automation-lab).
 
@@ -273,8 +273,9 @@ The current lab is the public repository
 RHEL 9, ansible-core 2.14, and VirtualBox linked clones on 192.168.56.0/24,
 working toward RHCE (EX294). The exam is not passed. P01 ("Stand up the
 managed-node estate", TKT-101), P02 ("Baseline host hardening and time sync",
-TKT-102), P03 ("Load-balanced web tier behind HAProxy", TKT-103), and P04
-("Users, groups, least-privilege sudo, and Ansible Vault", TKT-104) of 12 were
+TKT-102), P03 ("Load-balanced web tier behind HAProxy", TKT-103), P04
+("Users, groups, least-privilege sudo, and Ansible Vault", TKT-104), and P05
+("Service desk user lifecycle (onboarding and leaver)", TKT-204) of 12 were
 completed in December 2026 as simulated tickets for fictional Northside
 Logistics. The homepage
 Infrastructure card is the portfolio entry.
