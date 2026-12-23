@@ -1,0 +1,74 @@
+{
+  "desktop": {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "faqOpened": true,
+    "clicked": {
+      "hash": "#linux-automation-lab",
+      "cardTop": 0.296875,
+      "cardVisible": true
+    },
+    "metrics": {
+      "label": "desktop",
+      "title": "Linux Automation Lab",
+      "status": "In progress",
+      "cert": "Self-directed lab project · RHEL 9 · ansible-core 2.14 · RHCE (EX294) not yet passed",
+      "footer": "6 of 12 ticket-style projects",
+      "href": "https://github.com/hossainconsulting/linux-automation-lab",
+      "hasP06": true,
+      "hasTKT231": true,
+      "hasSixOfTwelve": true,
+      "hasRhceNotPassed": true,
+      "staleFive": false,
+      "staleP05Range": false,
+      "faqText": "What's in your home lab?\n\nSix Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. Linux Automation Lab is in progress on rhce-dev: P01 through P06 of 12 are done, and the rest is still planned.\n\nSee the home lab →",
+      "evidenceText": "Linux and Ansible\tLinux Automation Lab\tSelf-directed lab, not paid work. P01 through P06 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104, TKT-204 and TKT-231 for fictional Northside Logistics. RHCE (EX294) is not yet passed.",
+      "rhceText": "rhce-dev\nACTIVE LAB\nRed Hat Enterprise Linux 9 · Linux administration, studying for RHCE\n\nRed Hat Linux administration projects and practice towards the Red Hat Certified Engineer exam. I don't hold the certification. Published work from this machine is Linux Automation Lab, a self-directed lab: P01 through P06 of 12 are done.",
+      "cardScrollWidth": 558,
+      "cardClientWidth": 558,
+      "docScrollWidth": 1265,
+      "docClientWidth": 1265,
+      "docOverflow": false,
+      "tableScrollWidth": 560,
+      "tableClientWidth": 560
+    }
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "faqOpened": true,
+    "clicked": {
+      "hash": "#linux-automation-lab",
+      "cardTop": -0.09375,
+      "cardVisible": true
+    },
+    "metrics": {
+      "label": "mobile",
+      "title": "Linux Automation Lab",
+      "status": "In progress",
+      "cert": "Self-directed lab project · RHEL 9 · ansible-core 2.14 · RHCE (EX294) not yet passed",
+      "footer": "6 of 12 ticket-style projects",
+      "href": "https://github.com/hossainconsulting/linux-automation-lab",
+      "hasP06": true,
+      "hasTKT231": true,
+      "hasSixOfTwelve": true,
+      "hasRhceNotPassed": true,
+      "staleFive": false,
+      "staleP05Range": false,
+      "faqText": "What's in your home lab?\n\nSix Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. Linux Automation Lab is in progress on rhce-dev: P01 through P06 of 12 are done, and the rest is still planned.\n\nSee the home lab →",
+      "evidenceText": "Linux and Ansible\tLinux Automation Lab\tSelf-directed lab, not paid work. P01 through P06 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104, TKT-204 and TKT-231 for fictional Northside Logistics. RHCE (EX294) is not yet passed.",
+      "rhceText": "rhce-dev\nACTIVE LAB\nRed Hat Enterprise Linux 9 · Linux administration, studying for RHCE\n\nRed Hat Linux administration projects and practice towards the Red Hat Certified Engineer exam. I don't hold the certification. Published work from this machine is Linux Automation Lab, a self-directed lab: P01 through P06 of 12 are done.",
+      "cardScrollWidth": 336,
+      "cardClientWidth": 336,
+      "docScrollWidth": 390,
+      "docClientWidth": 390,
+      "docOverflow": false,
+      "tableScrollWidth": 338,
+      "tableClientWidth": 338
+    }
+  }
+}

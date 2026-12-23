@@ -482,7 +482,7 @@
 
   <details>
     <summary>What's in your home lab?</summary>
-    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P05 of 12 are done, and the rest is still planned.</p>
+    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P06 of 12 are done, and the rest is still planned.</p>
     <p class="src"><a href="#home-lab">See the home lab →</a></p>
   </details>
 
@@ -576,7 +576,7 @@
       <tr><td>Platform demos</td><td><a href="/demos/">Five fictional client case studies</a></td><td>Portfolio demonstration only. Each page is labelled as a fictional client. Metrics are design targets or simulated illustrations, not paid delivery.</td></tr>
       <tr><td>Agent design</td><td><a href="/service-agent-patterns">Service-agent pattern library</a></td><td>Written analysis; implementation and compliance decisions remain separate.</td></tr>
       <tr><td>Claude API and tool use</td><td><a href="https://github.com/hossainconsulting/portfolio/blob/main/src/index.js">Worker source</a></td><td>Source present; live model, lead delivery and launch controls require verification.</td></tr>
-      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P05 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104 and TKT-204 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
+      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P06 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104, TKT-204 and TKT-231 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
     </tbody>
   </table>
   </div>
@@ -922,7 +922,7 @@
     <p>Red Hat Linux administration projects and practice towards the Red Hat
     Certified Engineer exam. I don't hold the certification. Published work
     from this machine is <a href="#linux-automation-lab">Linux Automation Lab</a>,
-    a self-directed lab: P01 through P05 of 12 are done.</p>
+    a self-directed lab: P01 through P06 of 12 are done.</p>
   </div>
 
   <div class="proj">
@@ -951,7 +951,7 @@
 <section id="infrastructure">
   <h2>Infrastructure</h2>
   <p class="tally">Self-directed Linux and Ansible practice on my own hardware.
-  Not paid client work. Five ticket-style projects are done; seven are still planned.</p>
+  Not paid client work. Six ticket-style projects are done; six are still planned.</p>
 
   <div class="proj" id="linux-automation-lab">
     <div class="proj-hd">
@@ -1081,11 +1081,35 @@
       <code>docs/tickets/TKT-204.md</code>.
     </p>
     <p>
-      Seven ticket-style projects are still planned, including storage,
-      monitoring, CI and containers.
+      <strong>P06, completed December 2026 — Persistent LVM exports volume and live online grow.</strong>
+      Written as simulated ticket TKT-231 for Northside Logistics. A 5 GB
+      virtual disk (<code>/dev/sdb</code>) is attached to <code>webservers</code>
+      (<code>node2</code> and <code>node3</code>). The volume
+      <code>vg_data/lv_exports</code> is XFS, mounted at
+      <code>/data/exports</code>, and persistent in <code>/etc/fstab</code>.
+      <code>node2</code> was provisioned manually and grown with
+      <code>lvextend -r -L +1G</code>. <code>node3</code> uses
+      <code>playbooks/p06-storage.yml</code> and
+      <code>collections/requirements.yml</code>
+      (<code>community.general &gt;=8.0.0,&lt;9.0.0</code>):
+      <code>community.general</code> <code>lvg</code>, <code>lvol</code> with
+      <code>resizefs: true</code>, and <code>filesystem</code>, plus
+      <code>ansible.posix.mount</code> and a missing-disk <code>assert</code>
+      guard on <code>sdb</code>. The volume was grown live from
+      <code>2.0G</code> to <code>3.0G</code> with zero downtime.
+      <code>node3</code> rerun showed <code>ok=7 changed=0</code> at both
+      <code>2g</code> and <code>3g</code>. Both nodes rebooted cleanly
+      (<code>ansible webservers -b -m reboot</code>) and remounted
+      <code>/data/exports</code> at <code>3.0G</code>. The runbook is
+      <code>docs/runbooks/p06-extend-volume.md</code> and the ticket is
+      <code>docs/tickets/TKT-231.md</code>.
+    </p>
+    <p>
+      Six ticket-style projects are still planned, including monitoring,
+      CI and containers.
     </p>
     <div class="foot">
-      <span>5 of 12 ticket-style projects</span>
+      <span>6 of 12 ticket-style projects</span>
       <a href="https://github.com/hossainconsulting/linux-automation-lab">repository →</a>
     </div>
   </div>

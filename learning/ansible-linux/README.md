@@ -18,11 +18,12 @@ The exam is not passed, and no certification is claimed.
 P01 ("Stand up the managed-node estate", TKT-101), P02 ("Baseline host
 hardening and time sync", TKT-102), P03 ("Load-balanced web tier behind
 HAProxy", TKT-103), P04 ("Users, groups, least-privilege sudo, and Ansible
-Vault", TKT-104), and P05 ("Service desk user lifecycle (onboarding and
-leaver)", TKT-204) were completed in December 2026 as simulated tickets for
+Vault", TKT-104), P05 ("Service desk user lifecycle (onboarding and
+leaver)", TKT-204), and P06 ("Persistent LVM exports volume and live online
+grow", TKT-231) were completed in December 2026 as simulated tickets for
 Northside Logistics, a fictional company. The runbooks and tickets are in
-`docs/` in that repository. P01 through P05 are 5 of 12 planned ticket-style
-projects.
+`docs/` in that repository. P01 through P06 are 6 of 12 planned ticket-style
+projects. Lab `main` is `7a3d632`.
 
 The portfolio entry is the Infrastructure card on
 [portfolio.hossainconsulting.com](https://portfolio.hossainconsulting.com/#linux-automation-lab).
