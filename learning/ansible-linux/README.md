@@ -17,10 +17,11 @@ The exam is not passed, and no certification is claimed.
 
 P01 ("Stand up the managed-node estate", TKT-101), P02 ("Baseline host
 hardening and time sync", TKT-102), P03 ("Load-balanced web tier behind
-HAProxy", TKT-103), and P04 ("Users, groups, least-privilege sudo, and Ansible
-Vault", TKT-104) were completed in December 2026 as simulated tickets for
+HAProxy", TKT-103), P04 ("Users, groups, least-privilege sudo, and Ansible
+Vault", TKT-104), and P05 ("Service desk user lifecycle (onboarding and
+leaver)", TKT-204) were completed in December 2026 as simulated tickets for
 Northside Logistics, a fictional company. The runbooks and tickets are in
-`docs/` in that repository. P01 through P04 are 4 of 12 planned ticket-style
+`docs/` in that repository. P01 through P05 are 5 of 12 planned ticket-style
 projects.
 
 The portfolio entry is the Infrastructure card on
