@@ -39,4 +39,4 @@ Supporting files: `desktop-card-top.png`, `desktop-p05.png`, `desktop-faq.png`, 
 - Dark mode was not screenshotted. No CSS changed.
 - The GitHub repository link was present in the rendered card; the browser did not complete a click-through onto GitHub.
 
-Related issue/PR: to be opened against `main`. Not merged.
+Related issue/PR: https://github.com/hossainconsulting/portfolio/pull/62 — not merged. Commit `5af97e8eb78a50df3dd03b3c3c2d63d3d576f097` on `cursor/linux-automation-lab-p05-a3a3`.
