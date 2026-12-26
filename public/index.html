@@ -482,7 +482,7 @@
 
   <details>
     <summary>What's in your home lab?</summary>
-    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P06 of 12 are done, and the rest is still planned.</p>
+    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P06 of 12 are done, and the rest is still planned. <a href="#penetration-testing-lab">Penetration Testing Lab Practice</a> is published from oscp-dev: Projects 1, 3, 4 and 6 were completed through 26 December 2026.</p>
     <p class="src"><a href="#home-lab">See the home lab →</a></p>
   </details>
 
@@ -577,6 +577,7 @@
       <tr><td>Agent design</td><td><a href="/service-agent-patterns">Service-agent pattern library</a></td><td>Written analysis; implementation and compliance decisions remain separate.</td></tr>
       <tr><td>Claude API and tool use</td><td><a href="https://github.com/hossainconsulting/portfolio/blob/main/src/index.js">Worker source</a></td><td>Source present; live model, lead delivery and launch controls require verification.</td></tr>
       <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P06 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104, TKT-204 and TKT-231 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
+      <tr><td>Offensive security</td><td><a href="#penetration-testing-lab">Penetration Testing Lab Practice</a></td><td>Self-directed lab, not paid work. Projects 1, 3, 4 and 6 completed through 26 December 2026 on Kali Linux against localhost targets only. OSCP is not yet passed. The lab repository is private; sanitised report and evidence are available on request.</td></tr>
     </tbody>
   </table>
   </div>
@@ -944,7 +945,10 @@
     <div class="cert">Kali Linux · Offensive Security practice, authorised lab only</div>
     <p>Offensive Security (OSCP) study and Kali administration projects, used
     only against systems I own or am authorised to test. I don't hold the
-    certification; no work is published yet.</p>
+    certification. Published work from this machine is
+    <a href="#penetration-testing-lab">Penetration Testing Lab Practice</a>,
+    a self-directed lab: Projects 1, 3, 4 and 6 were completed through
+    26 December 2026.</p>
   </div>
 </section>
 
@@ -1111,6 +1115,61 @@
     <div class="foot">
       <span>6 of 12 ticket-style projects</span>
       <a href="https://github.com/hossainconsulting/linux-automation-lab">repository →</a>
+    </div>
+  </div>
+</section>
+
+<section id="offensive-security">
+  <h2>Offensive security</h2>
+  <p class="tally">Self-directed penetration testing practice on my own hardware.
+  Not paid client work. Targets were localhost only. OSCP is not yet passed.</p>
+
+  <div class="proj" id="penetration-testing-lab">
+    <div class="proj-hd">
+      <h3>Penetration Testing Lab Practice (<code>oscp-dev</code>)</h3>
+      <span class="status wip">In progress</span>
+    </div>
+    <div class="cert">Self-directed lab project · Kali Linux · Docker · OSCP not yet passed</div>
+    <p>
+      Scoped, hands-on offensive security lab built on Kali Linux and Docker
+      (localhost targets only) following a structured engagement workflow:
+      pre-test predictions, raw command/HTTP evidence, CI-verified documentation,
+      and client-style reporting. I used this lab only against systems I own
+      or am authorised to test. I haven't passed OSCP and I don't hold the
+      certification.
+    </p>
+    <p>
+      <strong>Project 1, completed December 2026 — Home Lab Setup.</strong>
+      Scoped Kali Linux VM (<code>oscp-dev</code>) running OWASP Juice Shop
+      bound strictly to <code>127.0.0.1:3000</code>, reached via port
+      forwarding into Burp Suite Community.
+    </p>
+    <p>
+      <strong>Project 3, completed December 2026 — Web Application Testing (OWASP Juice Shop &amp; Burp Suite).</strong>
+      Manual reconnaissance, SPA bundle route discovery (<code>/main.js</code>),
+      unauthenticated <code>/ftp</code> sensitive file exposure
+      (<code>acquisitions.md</code>), and login SQL injection authentication
+      bypass (CVSS v3.1 9.8).
+    </p>
+    <p>
+      <strong>Project 4, completed December 2026 — Linux Privilege Escalation.</strong>
+      Read-only host enumeration baseline plus isolated PoCs for
+      <code>docker</code> group host-mount (read-only), <code>sudo</code>
+      NOPASSWD GTFOBins (<code>find</code>), writable root cron script hijack,
+      and <code>cap_setuid</code> capability abuse (CVSS v3.1 7.8).
+    </p>
+    <p>
+      <strong>Project 6, completed 26 December 2026 — Professional Penetration Test Report.</strong>
+      Consolidated client-style report with executive summary, CVSS v3.1
+      scoring, reproduction steps, and prioritised remediation roadmap.
+    </p>
+    <p>
+      The lab repository is private. The sanitised report and evidence are
+      available on request.
+    </p>
+    <div class="foot">
+      <span>Projects 1, 3, 4 and 6 · Private lab evidence</span>
+      <a href="mailto:hemayet@hemayethossain.com?subject=Penetration%20Testing%20Lab%20Practice%20evidence%20request">Request sanitised report &amp; evidence →</a>
     </div>
   </div>
 </section>
