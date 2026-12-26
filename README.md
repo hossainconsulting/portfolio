@@ -226,6 +226,13 @@ P01 through P06 of 12 planned ticket-style projects were completed in December 2
 The RHCE (EX294) exam is not passed. The public repository is
 [hossainconsulting/linux-automation-lab](https://github.com/hossainconsulting/linux-automation-lab).
 
+Penetration Testing Lab Practice is a self-directed lab on `oscp-dev`
+(Kali Linux), not paid work. Projects 1–7 were completed through
+26 December 2026 against localhost targets only. Full multi-VM Windows AD
+and OSCP exam preparation remain ongoing. The OSCP exam is not passed.
+The lab repository (`vm-lab`) is private; the sanitised report and
+evidence are available on request.
+
 No real customer data is used in these portfolio simulations.
 
 ## Verified Salesforce credentials
@@ -287,6 +294,19 @@ planned curriculum (Ubuntu and Rocky hosts, twelve modules, all recorded as
 Not started). That curriculum was not started. The folder now points at the
 public lab. Those files are not site assets: the static asset directory is
 `public/`.
+
+## Penetration Testing Lab Practice
+
+The current lab is maintained in the private `vm-lab` repository on
+`oscp-dev` (Kali Linux). Projects 1–7 of the hands-on lab roadmap were
+completed through 26 December 2026, including Home Lab Setup, Web
+Application Testing, Linux Privilege Escalation, Active Directory Toolkit
+with offline NTLM cracking and SMB credential pivot, the Professional
+Penetration Test Report, and the Timed End-to-End Mock Engagement.
+Targets were localhost only. Full multi-VM Windows AD and OSCP exam
+preparation remain ongoing. The OSCP exam is not passed. The homepage
+Offensive security card is the portfolio entry. Sanitised report and
+evidence are available on request.
 
 ## Recruiter evidence navigation
 
