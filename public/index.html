@@ -482,7 +482,7 @@
 
   <details>
     <summary>What's in your home lab?</summary>
-    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P06 of 12 are done, and the rest is still planned. <a href="#penetration-testing-lab">Penetration Testing Lab Practice</a> is published from oscp-dev: Projects 1, 3, 4 and 6 were completed through 26 December 2026.</p>
+    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P06 of 12 are done, and the rest is still planned. <a href="#penetration-testing-lab">Penetration Testing Lab Practice</a> is published from oscp-dev: Projects 1–7 were completed through 26 December 2026. Full multi-VM Windows AD and OSCP exam preparation remain ongoing.</p>
     <p class="src"><a href="#home-lab">See the home lab →</a></p>
   </details>
 
@@ -577,7 +577,7 @@
       <tr><td>Agent design</td><td><a href="/service-agent-patterns">Service-agent pattern library</a></td><td>Written analysis; implementation and compliance decisions remain separate.</td></tr>
       <tr><td>Claude API and tool use</td><td><a href="https://github.com/hossainconsulting/portfolio/blob/main/src/index.js">Worker source</a></td><td>Source present; live model, lead delivery and launch controls require verification.</td></tr>
       <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P06 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104, TKT-204 and TKT-231 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
-      <tr><td>Offensive security</td><td><a href="#penetration-testing-lab">Penetration Testing Lab Practice</a></td><td>Self-directed lab, not paid work. Projects 1, 3, 4 and 6 completed through 26 December 2026 on Kali Linux against localhost targets only. OSCP is not yet passed. The lab repository is private; sanitised report and evidence are available on request.</td></tr>
+      <tr><td>Offensive security</td><td><a href="#penetration-testing-lab">Penetration Testing Lab Practice</a></td><td>Self-directed lab, not paid work. Projects 1–7 completed through 26 December 2026 on Kali Linux against localhost targets only. Full multi-VM Windows AD and OSCP exam preparation remain ongoing. OSCP is not claimed. The lab repository is private; sanitised report and evidence are available on request.</td></tr>
     </tbody>
   </table>
   </div>
@@ -947,8 +947,9 @@
     only against systems I own or am authorised to test. I don't hold the
     certification. Published work from this machine is
     <a href="#penetration-testing-lab">Penetration Testing Lab Practice</a>,
-    a self-directed lab: Projects 1, 3, 4 and 6 were completed through
-    26 December 2026.</p>
+    a self-directed lab: Projects 1–7 were completed through
+    26 December 2026. Full multi-VM Windows AD and OSCP exam preparation
+    remain ongoing.</p>
   </div>
 </section>
 
@@ -1122,7 +1123,9 @@
 <section id="offensive-security">
   <h2>Offensive security</h2>
   <p class="tally">Self-directed penetration testing practice on my own hardware.
-  Not paid client work. Targets were localhost only. OSCP is not yet passed.</p>
+  Not paid client work. Targets were localhost only. Projects 1–7 of the lab
+  roadmap are complete. Full multi-VM Windows AD and OSCP exam preparation
+  remain ongoing. OSCP is not claimed.</p>
 
   <div class="proj" id="penetration-testing-lab">
     <div class="proj-hd">
@@ -1159,16 +1162,39 @@
       and <code>cap_setuid</code> capability abuse (CVSS v3.1 7.8).
     </p>
     <p>
+      <strong>Project 5, completed 26 December 2026 — Active Directory Toolkit, Offline NTLM Cracking &amp; SMB Credential Pivot.</strong>
+      Provisioned the standard AD offensive toolkit on the Kali lab host
+      (<code>impacket</code>, <code>netexec</code>/<code>nxc</code>,
+      <code>evil-winrm</code>, <code>ldap-utils</code>, <code>rpcclient</code>,
+      <code>smbclient</code>, <code>john</code>), verified offline NTLM hash
+      cracking against a synthetic lab hash and wordlist, and executed an
+      anonymous-to-authenticated SMB share enumeration and credential pivot
+      against a disposable localhost-only Samba container, identifying null
+      authentication and disabled SMB signing, followed by remediation
+      guidance.
+    </p>
+    <p>
       <strong>Project 6, completed 26 December 2026 — Professional Penetration Test Report.</strong>
       Consolidated client-style report with executive summary, CVSS v3.1
       scoring, reproduction steps, and prioritised remediation roadmap.
     </p>
     <p>
+      <strong>Project 7, completed 26 December 2026 — Timed End-to-End Mock Engagement.</strong>
+      Completed a timed full-chain penetration test against a disposable
+      localhost-only multi-service Linux container: service and script
+      reconnaissance with Nmap, web directory enumeration, SSH key foothold,
+      and <code>sudo</code> privilege escalation to root, with a structured
+      CVSS v3.1 engagement report and remediation plan.
+    </p>
+    <p>
+      Projects 1–7 of the hands-on lab roadmap are complete. Full multi-VM
+      Windows Active Directory practice and OSCP exam preparation remain
+      ongoing. I haven't passed OSCP and I don't hold the certification.
       The lab repository is private. The sanitised report and evidence are
       available on request.
     </p>
     <div class="foot">
-      <span>Projects 1, 3, 4 and 6 · Private lab evidence</span>
+      <span>Projects 1–7 complete · Private lab evidence</span>
       <a href="mailto:hemayet@hemayethossain.com?subject=Penetration%20Testing%20Lab%20Practice%20evidence%20request">Request sanitised report &amp; evidence →</a>
     </div>
   </div>
