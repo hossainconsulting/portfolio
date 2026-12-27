@@ -49,3 +49,24 @@ Checked public DNS records on 27 December 2026:
 - **Remaining minor findings:**
   - **No timezone label:** Neither the confirmation page nor confirmation email displays `AEDT` / `Australia/Sydney` next to `10:00 AM - 10:20 AM`.
   - **Third-party console error:** CalendarBug's phone input pattern attribute (`^[0-9+().\-\s]{7,}$`) logged a regex syntax error under Chrome's `/v` mode; it did not block submission.
+
+## 4. Production deployment & Brevo DNS verification (27 December 2026, ~22:59–23:15 AEDT)
+
+### Cloudflare Workers deployment (`portfolio`)
+- Merged PR #65 to `main` (`b536fe6`) and deployed with `wrangler deploy --keep-vars` (using `--use-system-ca`).
+- Active production version: **`2ea8f8c7-5dff-44c1-ac51-7b376fc89a0a`** serving **100%** traffic (`2026-12-27T11:59:09Z`).
+- Updated static asset `/book.html` uploaded; `BREVO_API_KEY` (`secret_text`) and `CONTACT_EMAIL` (`hemayet@hossainconsulting.com`) verified intact.
+- Live post-deploy checks:
+  - `GET https://portfolio.hossainconsulting.com/book` → **HTTP 200**, containing the reschedule/cancel guidance (`Need to change or cancel? Email hemayet@hossainconsulting.com and we'll sort out a new time.`).
+  - `GET https://portfolio.hossainconsulting.com/checklist` → **HTTP 200**.
+  - `POST https://portfolio.hossainconsulting.com/api/optin` with `consent: false` → **HTTP 400 Bad Request**. (No fake external address was sent with `consent: true` to avoid a Brevo hard bounce.)
+
+### Brevo domain authentication DNS propagation (`hossainconsulting.com`, queried via `1.1.1.1`)
+- **`hossainconsulting.com` (`TXT`)**: `brevo-code:...` verification record live (alongside existing Google SPF `v=spf1 include:_spf.google.com ~all`).
+- **`brevo1._domainkey.hossainconsulting.com` (`CNAME`)**: live → `b1.hossainconsulting-com.dkim.brevo.com` (resolving to valid 2048-bit RSA DKIM key).
+- **`brevo2._domainkey.hossainconsulting.com` (`CNAME`)**: live → `b2.hossainconsulting-com.dkim.brevo.com` (resolving to valid 2048-bit RSA DKIM key).
+- **`_dmarc.hossainconsulting.com` (`TXT`)**: live → `v=DMARC1; p=none; rua=mailto:hemayet@hossainconsulting.com` (DMARC aligns via Brevo DKIM).
+
+### Remaining checks
+- **WEB09:** One live public-inbox submission from an alternate controlled inbox to verify non-pilot inbox delivery under DKIM; consent-event deduplication decision; separate chat-model / lead webhook path.
+- **FUN01:** Observe live delivery of an automated 24h/1h CalendarBug reminder email on an upcoming booking, and exercise Calendar-view Edit/Reschedule if needed.
