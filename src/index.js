@@ -248,10 +248,10 @@ async function handleChat(request, env, ctx) {
 }
 
 // --- Lead-magnet opt-in -------------------------------------------------------------
-// POST /api/optin from /checklist. Validates, then forwards one JSON record to
-// LEAD_WEBHOOK_URL (the email platform or automation that sends the sequence). The record
-// carries the consent evidence: tick, wording version and timestamp. When no webhook is
-// configured the endpoint says so (503) instead of pretending the person was subscribed.
+// POST /api/optin from /checklist. Validates versioned consent, then delivers directly
+// via Brevo when BREVO_API_KEY + CONTACT_EMAIL are configured (or forwards to
+// LEAD_WEBHOOK_URL as fallback). When neither delivery path is configured the endpoint
+// returns 503 instead of pretending the person was subscribed.
 // Keep this version in sync with data-consent in public/checklist.html.
 const CHECKLIST_CONSENT_VERSION = "2026-10-15";
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
@@ -294,8 +294,8 @@ async function handleOptin(request, env) {
     utm,
   };
 
-  // The direct-provider pilot only sends to the configured, approved test inbox.
-  if (env.BREVO_API_KEY && env.CONTACT_EMAIL && lead.email === env.BREVO_CHECKLIST_TEST_EMAIL) {
+  // Deliver consented checklist requests directly through Brevo when configured.
+  if (env.BREVO_API_KEY && env.CONTACT_EMAIL) {
     try {
       await deliverBrevoChecklist(lead, env);
       return json({ ok: true });
