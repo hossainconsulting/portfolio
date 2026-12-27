@@ -34,7 +34,11 @@ Checked public DNS records on 27 December 2026:
 - **Booking submission verified**: Submitted one controlled test booking using the approved agency inbox and an approved user-controlled test phone number (number intentionally omitted from this public record).
   - `POST /api/public/bookings` returned HTTP 200 (`status: confirmed`) for **Monday, 4 January 2027, 10:00 AM–10:20 AM AEDT** (`2027-01-03T23:00:00.000Z`–`2027-01-03T23:20:00.000Z`, confirming accurate UTC+11 DST conversion).
   - Confirmation screen displayed `"Booking Confirmed!"`, the booked date/time, and Location `"Discovery Call"`.
+- **Confirmation email verified (22:13 AEDT):**
+  - Delivered immediately from `bookings@mail.calendarbug.com` to the approved agency inbox (`Subject: Meeting Confirmed: Free introductory call`).
+  - Displayed attendee name (`FUN01 Test Booking`), Date (`Monday, January 4, 2027`), Time (`10:00 AM - 10:20 AM`), Zoom location link (omitted from public evidence), `"Add to Google Calendar"` button, and footer `Booking ID`.
 - **Observed gaps / follow-ups**:
-  - Confirmation screen did not display the timezone label or mention reminders, and offered only `"Add to Calendar"` and `"Done"` (no on-page Reschedule or Cancel controls).
-  - Reschedule and Cancel links are delivered via the confirmation email (or CalendarBug dashboard). Verify receipt of the confirmation email + reminder notice, complete the reschedule and cancel cycle from that link, and confirm the Monday 4 Jan 2027 10:00 AM AEDT test slot is freed.
-  - Observed a third-party browser console regex syntax error on CalendarBug's phone input pattern attribute (`^[0-9+().\-\s]{7,}$` under `/v` mode); it did not block submission.
+  - **No timezone label:** Neither the confirmation page nor the confirmation email states `AEDT` / `Australia/Sydney` next to `10:00 AM - 10:20 AM`.
+  - **No attendee self-service Reschedule or Cancel links:** Verified end-to-end (both confirmation page and full scrolled confirmation email footer contain no Reschedule or Cancel links). Reschedule/cancel capability and reminder configuration must be verified inside the CalendarBug dashboard, and the Monday 4 Jan 2027 10:00–10:20 AM AEDT test booking must be cancelled from the CalendarBug dashboard (and/or connected calendar) to free the slot.
+  - **Reminder copy / delivery:** Neither the confirmation page nor confirmation email states reminder timing; live reminder delivery remains unverified.
+  - **Minor third-party console error:** CalendarBug's phone input pattern attribute (`^[0-9+().\-\s]{7,}$`) logged a regex syntax error under Chrome's `/v` mode; it did not block submission.
