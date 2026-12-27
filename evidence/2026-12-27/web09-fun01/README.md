@@ -37,8 +37,15 @@ Checked public DNS records on 27 December 2026:
 - **Confirmation email verified (22:13 AEDT):**
   - Delivered immediately from `bookings@mail.calendarbug.com` to the approved agency inbox (`Subject: Meeting Confirmed: Free introductory call`).
   - Displayed attendee name (`FUN01 Test Booking`), Date (`Monday, January 4, 2027`), Time (`10:00 AM - 10:20 AM`), Zoom location link (omitted from public evidence), `"Add to Google Calendar"` button, and footer `Booking ID`.
-- **Observed gaps / follow-ups**:
-  - **No timezone label:** Neither the confirmation page nor the confirmation email states `AEDT` / `Australia/Sydney` next to `10:00 AM - 10:20 AM`.
-  - **No attendee self-service Reschedule or Cancel links:** Verified end-to-end (both confirmation page and full scrolled confirmation email footer contain no Reschedule or Cancel links). Reschedule/cancel capability and reminder configuration must be verified inside the CalendarBug dashboard, and the Monday 4 Jan 2027 10:00–10:20 AM AEDT test booking must be cancelled from the CalendarBug dashboard (and/or connected calendar) to free the slot.
-  - **Reminder copy / delivery:** Neither the confirmation page nor confirmation email states reminder timing; live reminder delivery remains unverified.
-  - **Minor third-party console error:** CalendarBug's phone input pattern attribute (`^[0-9+().\-\s]{7,}$`) logged a regex syntax error under Chrome's `/v` mode; it did not block submission.
+- **Dashboard cancellation & calendar sync verified (27 Dec 2026):**
+  - Before cancellation, the test booking appeared on **Monday, 4 January 2027 at 10:00 AM AEDT** in CalendarBug, Google Calendar, and Outlook.
+  - Cancelled from the CalendarBug dashboard: removed from CalendarBug Upcoming, removed from Google Calendar, and removed from Outlook.
+  - Host cancellation email (`"Booking Canceled"`) arrived immediately. CalendarBug did not send a separate client cancellation email — only Google's `"Canceled:"` calendar notice was sent, and both Google's invite and cancellation notice landed in Spam in the test inbox (operational note: email clients directly if cancelling a real booking).
+- **Event settings verified (*"Free introductory call"*):**
+  - **Reschedule/cancel links:** Not supported in CalendarBug's confirmation template (no template variable or toggle available). Added explicit reschedule/cancel contact guidance (`hemayet@hossainconsulting.com`) to `public/book.html` in this PR (recommended to mirror in CalendarBug's confirmation email template).
+  - **Reminders:** Enabled at **24 hours and 1 hour before**, with email notifications turned on (live receipt of an automated reminder email remains to be observed on an upcoming booking).
+  - **"Require confirmation":** Turned on in settings, though CalendarBug documentation notes bookings confirm immediately.
+  - **Reschedule flow:** Under *Booked Meetings*, Reschedule only opens a booking link or email draft; CalendarBug's guide describes an *Edit / Reschedule* action from the Calendar view (not yet exercised on a live booking).
+- **Remaining minor findings:**
+  - **No timezone label:** Neither the confirmation page nor confirmation email displays `AEDT` / `Australia/Sydney` next to `10:00 AM - 10:20 AM`.
+  - **Third-party console error:** CalendarBug's phone input pattern attribute (`^[0-9+().\-\s]{7,}$`) logged a regex syntax error under Chrome's `/v` mode; it did not block submission.
