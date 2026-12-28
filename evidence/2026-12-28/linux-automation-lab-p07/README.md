@@ -49,4 +49,4 @@ Supporting files: `desktop-card-top.png`, `desktop-p07.png`, `desktop-faq.png`, 
 - The repository has no GitHub Actions workflows. No CI checks were reported for this branch.
 - `npm audit` reported 6 vulnerabilities in installed packages (1 moderate, 5 high). Those packages were not changed for this task.
 
-Related issue/PR: pending pull request against `main`. Do not merge and do not deploy.
+Related issue/PR: https://github.com/hossainconsulting/portfolio/pull/67 — not merged. Commit `88111aec02167895a65eefa04ccb71571eedf393` on `cursor/linux-automation-lab-p07-4b5c`.
