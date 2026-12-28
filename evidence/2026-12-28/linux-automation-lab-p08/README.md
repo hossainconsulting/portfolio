@@ -50,4 +50,4 @@ Supporting files: `desktop-card-top.png`, `desktop-p08.png`, `desktop-faq.png`, 
 - `npm audit` reported 6 vulnerabilities in installed packages (1 moderate, 5 high). Those packages were not changed for this task.
 - The first mobile walkthrough recorded a 404 console error; `/favicon.ico` is absent on the Python preview server. That 404 is unrelated to the P08 copy.
 
-Related issue/PR: pending pull request against `main`. Do not merge or deploy.
+Related issue/PR: https://github.com/hossainconsulting/portfolio/pull/68 — not merged. Commit `68b20e95325d26da9a182d2f56f3ceaf4f3dfd66` on `cursor/linux-automation-lab-p08-3bea`.
