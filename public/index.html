@@ -482,7 +482,7 @@
 
   <details>
     <summary>What's in your home lab?</summary>
-    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P06 of 12 are done, and the rest is still planned. <a href="#penetration-testing-lab">Penetration Testing Lab Practice</a> is published from oscp-dev: Projects 1–7 were completed through 26 December 2026. Full multi-VM Windows AD and OSCP exam preparation remain ongoing.</p>
+    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P07 of 12 are done, and the rest is still planned. <a href="#penetration-testing-lab">Penetration Testing Lab Practice</a> is published from oscp-dev: Projects 1–7 were completed through 26 December 2026. Full multi-VM Windows AD and OSCP exam preparation remain ongoing.</p>
     <p class="src"><a href="#home-lab">See the home lab →</a></p>
   </details>
 
@@ -576,7 +576,7 @@
       <tr><td>Platform demos</td><td><a href="/demos/">Five fictional client case studies</a></td><td>Portfolio demonstration only. Each page is labelled as a fictional client. Metrics are design targets or simulated illustrations, not paid delivery.</td></tr>
       <tr><td>Agent design</td><td><a href="/service-agent-patterns">Service-agent pattern library</a></td><td>Written analysis; implementation and compliance decisions remain separate.</td></tr>
       <tr><td>Claude API and tool use</td><td><a href="https://github.com/hossainconsulting/portfolio/blob/main/src/index.js">Worker source</a></td><td>Source present; live model, lead delivery and launch controls require verification.</td></tr>
-      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P06 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104, TKT-204 and TKT-231 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
+      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P07 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104, TKT-204, TKT-231 and TKT-262 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
       <tr><td>Offensive security</td><td><a href="#penetration-testing-lab">Penetration Testing Lab Practice</a></td><td>Self-directed lab, not paid work. Projects 1–7 completed through 26 December 2026 on Kali Linux against localhost targets only. Full multi-VM Windows AD and OSCP exam preparation remain ongoing. OSCP is not claimed. The lab repository is private; sanitised report and evidence are available on request.</td></tr>
     </tbody>
   </table>
@@ -923,7 +923,7 @@
     <p>Red Hat Linux administration projects and practice towards the Red Hat
     Certified Engineer exam. I don't hold the certification. Published work
     from this machine is <a href="#linux-automation-lab">Linux Automation Lab</a>,
-    a self-directed lab: P01 through P06 of 12 are done.</p>
+    a self-directed lab: P01 through P07 of 12 are done.</p>
   </div>
 
   <div class="proj">
@@ -956,7 +956,7 @@
 <section id="infrastructure">
   <h2>Infrastructure</h2>
   <p class="tally">Self-directed Linux and Ansible practice on my own hardware.
-  Not paid client work. Six ticket-style projects are done; six are still planned.</p>
+  Not paid client work. Seven ticket-style projects are done; five are still planned.</p>
 
   <div class="proj" id="linux-automation-lab">
     <div class="proj-hd">
@@ -1110,11 +1110,39 @@
       <code>docs/tickets/TKT-231.md</code>.
     </p>
     <p>
-      Six ticket-style projects are still planned, including monitoring,
+      <strong>P07, completed December 2026 — SELinux and firewalld service outage on port 8081.</strong>
+      Written as simulated ticket TKT-262 for Northside Logistics. Apache
+      <code>httpd</code> failed to start on port <code>8081</code>
+      (<code>exit code: 1</code>) under SELinux <code>Enforcing</code> on
+      <code>node2</code> with custom document root <code>/srv/app/www</code>.
+      Diagnosis found an AVC denial (<code>name_bind</code> denied for
+      <code>httpd_t</code> on <code>8081</code> labelled
+      <code>transproxy_port_t</code>), a wrong file context
+      (<code>var_t</code> on <code>/srv/app/www</code>), and closed
+      <code>8081/tcp</code> in <code>firewalld</code>. Persistent fixes were
+      applied manually on <code>node2</code>
+      (<code>semanage port</code> to <code>http_port_t</code>,
+      <code>semanage fcontext</code> to <code>httpd_sys_content_t</code>,
+      <code>restorecon -Rv /srv/app/www</code>,
+      <code>firewall-cmd --permanent --add-port=8081/tcp --reload</code>)
+      while keeping SELinux <code>Enforcing</code>. The same configuration
+      was applied declaratively on <code>node3</code> with
+      <code>playbooks/p07-selinux-firewall.yml</code>
+      (<code>ansible.posix.selinux</code>,
+      <code>community.general.seport</code>,
+      <code>community.general.sefcontext</code>,
+      <code>ansible.posix.firewalld</code>). The playbook was idempotent
+      (<code>ok=11 changed=0</code> on rerun), and both <code>node2</code>
+      and <code>node3</code> served HTTP 200 on port <code>8081</code>.
+      The runbook is <code>docs/runbooks/p07-selinux-triage.md</code> and
+      the ticket is <code>docs/tickets/TKT-262.md</code>.
+    </p>
+    <p>
+      Five ticket-style projects are still planned, including monitoring,
       CI and containers.
     </p>
     <div class="foot">
-      <span>6 of 12 ticket-style projects</span>
+      <span>7 of 12 ticket-style projects</span>
       <a href="https://github.com/hossainconsulting/linux-automation-lab">repository →</a>
     </div>
   </div>

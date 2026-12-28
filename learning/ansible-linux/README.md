@@ -19,11 +19,12 @@ P01 ("Stand up the managed-node estate", TKT-101), P02 ("Baseline host
 hardening and time sync", TKT-102), P03 ("Load-balanced web tier behind
 HAProxy", TKT-103), P04 ("Users, groups, least-privilege sudo, and Ansible
 Vault", TKT-104), P05 ("Service desk user lifecycle (onboarding and
-leaver)", TKT-204), and P06 ("Persistent LVM exports volume and live online
-grow", TKT-231) were completed in December 2026 as simulated tickets for
+leaver)", TKT-204), P06 ("Persistent LVM exports volume and live online
+grow", TKT-231), and P07 ("SELinux and firewalld service outage on port
+8081", TKT-262) were completed in December 2026 as simulated tickets for
 Northside Logistics, a fictional company. The runbooks and tickets are in
-`docs/` in that repository. P01 through P06 are 6 of 12 planned ticket-style
-projects. Lab `main` is `7a3d632`.
+`docs/` in that repository. P01 through P07 are 7 of 12 planned ticket-style
+projects. Lab `main` is `f653885`.
 
 The portfolio entry is the Infrastructure card on
 [portfolio.hossainconsulting.com](https://portfolio.hossainconsulting.com/#linux-automation-lab).
