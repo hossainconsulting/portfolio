@@ -50,4 +50,4 @@ Supporting files: `desktop-card-top.png`, `desktop-p10.png`, `desktop-faq.png`, 
 - `npm audit` reported 6 vulnerabilities in installed packages (1 moderate, 5 high). Those packages were not changed for this task.
 - A pre-existing mobile "Planned FDE learning map" table can scroll inside its wrapper. The page, lab card, and Linux evidence table did not overflow. That table was not changed for this task.
 
-Related issue/PR: pending portfolio pull request against `main`. Do not merge and do not deploy.
+Related issue/PR: https://github.com/hossainconsulting/portfolio/pull/70 — not merged. Commit `0df20d8d1a96b91ca03045acd038a906eb456031` on `cursor/linux-automation-lab-p10-3c37`.
