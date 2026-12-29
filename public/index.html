@@ -482,7 +482,7 @@
 
   <details>
     <summary>What's in your home lab?</summary>
-    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P09 of 12 are done, and the rest is still planned. <a href="#penetration-testing-lab">Penetration Testing Lab Practice</a> is published from oscp-dev: Projects 1–7 were completed through 26 December 2026. Full multi-VM Windows AD and OSCP exam preparation remain ongoing.</p>
+    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P10 of 12 are done, and the rest is still planned. <a href="#penetration-testing-lab">Penetration Testing Lab Practice</a> is published from oscp-dev: Projects 1–7 were completed through 26 December 2026. Full multi-VM Windows AD and OSCP exam preparation remain ongoing.</p>
     <p class="src"><a href="#home-lab">See the home lab →</a></p>
   </details>
 
@@ -576,7 +576,7 @@
       <tr><td>Platform demos</td><td><a href="/demos/">Five fictional client case studies</a></td><td>Portfolio demonstration only. Each page is labelled as a fictional client. Metrics are design targets or simulated illustrations, not paid delivery.</td></tr>
       <tr><td>Agent design</td><td><a href="/service-agent-patterns">Service-agent pattern library</a></td><td>Written analysis; implementation and compliance decisions remain separate.</td></tr>
       <tr><td>Claude API and tool use</td><td><a href="https://github.com/hossainconsulting/portfolio/blob/main/src/index.js">Worker source</a></td><td>Source present; live model, lead delivery and launch controls require verification.</td></tr>
-      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P09 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104, TKT-204, TKT-231, TKT-262 and TKT-288, and simulated change CHG-0009, for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
+      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P10 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104, TKT-204, TKT-231, TKT-262 and TKT-288, simulated change CHG-0009, and simulated incidents INC-0001 to INC-0003, for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
       <tr><td>Offensive security</td><td><a href="#penetration-testing-lab">Penetration Testing Lab Practice</a></td><td>Self-directed lab, not paid work. Projects 1–7 completed through 26 December 2026 on Kali Linux against localhost targets only. Full multi-VM Windows AD and OSCP exam preparation remain ongoing. OSCP is not claimed. The lab repository is private; sanitised report and evidence are available on request.</td></tr>
     </tbody>
   </table>
@@ -923,7 +923,7 @@
     <p>Red Hat Linux administration projects and practice towards the Red Hat
     Certified Engineer exam. I don't hold the certification. Published work
     from this machine is <a href="#linux-automation-lab">Linux Automation Lab</a>,
-    a self-directed lab: P01 through P09 of 12 are done.</p>
+    a self-directed lab: P01 through P10 of 12 are done.</p>
   </div>
 
   <div class="proj">
@@ -956,7 +956,7 @@
 <section id="infrastructure">
   <h2>Infrastructure</h2>
   <p class="tally">Self-directed Linux and Ansible practice on my own hardware.
-  Not paid client work. Nine ticket-style projects are done; three are still planned.</p>
+  Not paid client work. Ten ticket-style projects are done; two are still planned.</p>
 
   <div class="proj" id="linux-automation-lab">
     <div class="proj-hd">
@@ -1198,11 +1198,64 @@
       <code>docs/changes/CHG-0009.md</code>.
     </p>
     <p>
-      Three ticket-style projects are still planned, including monitoring,
+      <strong>P10, completed December 2026 — On-call incident drills with blameless postmortems.</strong>
+      Written as simulated incidents INC-0001 to INC-0003 for Northside
+      Logistics. A hidden chaos playbook, kept outside the repository,
+      introduced a random, unannounced fault to both web servers
+      (<code>node2</code> and <code>node3</code>) behind HAProxy on
+      <code>node1</code>. Each incident followed a fixed first-five-minutes
+      triage order: user impact through the load balancer and each backend,
+      service state, recent logs, firewall, SELinux, Apache config
+      (<code>httpd -t</code>), and the HAProxy view. Timed stakeholder
+      updates were logged (what we know, what we are doing, next update in
+      15 minutes). RESOLVED was declared only after the load balancer
+      returned HTTP 200 for 30 seconds. VirtualBox
+      <code>pre-incident</code> snapshots reset the web servers between
+      drills.
+    </p>
+    <p>
+      <strong>INC-0001.</strong> An invalid Apache config file
+      (<code>zz-broken.conf</code>, <code>AH00526 Invalid command</code>)
+      was placed on both web servers; HAProxy had no backends. The file was
+      moved aside as evidence, <code>httpd -t</code> returned
+      <code>Syntax OK</code>, and <code>httpd</code> was started. Time to
+      restore was about 1h 38m. RESOLVED was first posted too early while
+      HAProxy health checks were still recovering (LB 503), so a correction
+      was logged and the 30-second LB check rule was added.
+    </p>
+    <p>
+      <strong>INC-0002.</strong> The same config fault was introduced again
+      and restored in about 12 minutes. The postmortem treats the repeat as
+      evidence that INC-0001 prevention actions were still open. A quoting
+      bug in the runbook's closing-check loop was found and fixed.
+    </p>
+    <p>
+      <strong>INC-0003.</strong> <code>httpd</code> was cleanly stopped and
+      disabled on both web servers (LB 503, backends refused connections).
+      Logs showed a clean stop, not a crash, which is why the P08
+      <code>Restart=on-failure</code> drop-in correctly did not restart it.
+      The service was restored with
+      <code>systemctl enable --now httpd</code> in about 9 minutes.
+    </p>
+    <p>
+      Prevention actions recorded: validate with <code>httpd -t</code>
+      before any restart, roll out web config with <code>serial: 1</code>
+      and a health check, only declare RESOLVED after the user-facing check
+      through the load balancer, scheduled desired-state drift check
+      (<code>--check --diff</code>), and change records for maintenance on
+      <code>webservers</code>. The runbook is
+      <code>docs/runbooks/triage-first-five-minutes.md</code>. The
+      postmortems are <code>docs/postmortems/INC-0001.md</code>,
+      <code>docs/postmortems/INC-0002.md</code>, and
+      <code>docs/postmortems/INC-0003.md</code>. Stakeholder updates are in
+      <code>docs/incidents/</code>.
+    </p>
+    <p>
+      Two ticket-style projects are still planned, including monitoring,
       CI and containers.
     </p>
     <div class="foot">
-      <span>9 of 12 ticket-style projects</span>
+      <span>10 of 12 ticket-style projects</span>
       <a href="https://github.com/hossainconsulting/linux-automation-lab">repository →</a>
     </div>
   </div>
