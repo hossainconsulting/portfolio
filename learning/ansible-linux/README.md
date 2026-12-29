@@ -21,11 +21,14 @@ HAProxy", TKT-103), P04 ("Users, groups, least-privilege sudo, and Ansible
 Vault", TKT-104), P05 ("Service desk user lifecycle (onboarding and
 leaver)", TKT-204), P06 ("Persistent LVM exports volume and live online
 grow", TKT-231), P07 ("SELinux and firewalld service outage on port
-8081", TKT-262), and P08 ("Nightly cleanup timer, self-healing httpd,
-and persistent logs", TKT-288) were completed in December 2026 as
-simulated tickets for Northside Logistics, a fictional company. The
-runbooks and tickets are in `docs/` in that repository. P01 through P08
-are 8 of 12 planned ticket-style projects. Lab `main` is `f93f3a1`.
+8081", TKT-262), P08 ("Nightly cleanup timer, self-healing httpd,
+and persistent logs", TKT-288), and P09 ("Monthly security patch
+window, nightly /etc backups, and fleet health report", CHG-0009)
+were completed in December 2026 as simulated tickets and a simulated
+change record for Northside Logistics, a fictional company. The
+runbooks, tickets and change records are in `docs/` in that
+repository. P01 through P09 are 9 of 12 planned ticket-style
+projects. Lab `main` is `7bffb43`.
 
 The portfolio entry is the Infrastructure card on
 [portfolio.hossainconsulting.com](https://portfolio.hossainconsulting.com/#linux-automation-lab).

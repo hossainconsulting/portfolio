@@ -221,8 +221,8 @@ Home Services AI is a self-directed AI engineering project.
 In-progress and queued work must not be presented as completed delivery.
 
 Linux Automation Lab is a self-directed lab project, not paid work.
-Northside Logistics, named on simulated tickets TKT-101 through TKT-104, TKT-204, TKT-231, TKT-262 and TKT-288, is a fictional company.
-P01 through P08 of 12 planned ticket-style projects were completed in December 2026.
+Northside Logistics, named on simulated tickets TKT-101 through TKT-104, TKT-204, TKT-231, TKT-262 and TKT-288, and on simulated change CHG-0009, is a fictional company.
+P01 through P09 of 12 planned ticket-style projects were completed in December 2026.
 The RHCE (EX294) exam is not passed. The public repository is
 [hossainconsulting/linux-automation-lab](https://github.com/hossainconsulting/linux-automation-lab).
 
@@ -284,11 +284,12 @@ TKT-102), P03 ("Load-balanced web tier behind HAProxy", TKT-103), P04
 ("Users, groups, least-privilege sudo, and Ansible Vault", TKT-104), P05
 ("Service desk user lifecycle (onboarding and leaver)", TKT-204), P06
 ("Persistent LVM exports volume and live online grow", TKT-231), P07
-("SELinux and firewalld service outage on port 8081", TKT-262), and P08
-("Nightly cleanup timer, self-healing httpd, and persistent logs", TKT-288)
-of 12 were completed in December 2026 as simulated tickets for fictional
-Northside Logistics. Lab `main` is `f93f3a1` (P08 feature commit `06b58ac`,
-merged 2026-12-28). The homepage
+("SELinux and firewalld service outage on port 8081", TKT-262), P08
+("Nightly cleanup timer, self-healing httpd, and persistent logs", TKT-288),
+and P09 ("Monthly security patch window, nightly /etc backups, and fleet
+health report", CHG-0009) of 12 were completed in December 2026 as
+simulated tickets and a simulated change record for fictional Northside
+Logistics. Lab `main` is `7bffb43` (P09 commit, 2026-12-29). The homepage
 Infrastructure card is the portfolio entry.
 
 [learning/ansible-linux](learning/ansible-linux) used to hold a separate

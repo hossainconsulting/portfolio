@@ -482,7 +482,7 @@
 
   <details>
     <summary>What's in your home lab?</summary>
-    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P08 of 12 are done, and the rest is still planned. <a href="#penetration-testing-lab">Penetration Testing Lab Practice</a> is published from oscp-dev: Projects 1–7 were completed through 26 December 2026. Full multi-VM Windows AD and OSCP exam preparation remain ongoing.</p>
+    <p>Six Linux virtual machines in VirtualBox on my laptop, one per skill area, reached over SSH with key-based login. salesforce-dev and paperclip-dev are active; agency-dev, rhce-dev, fde-dev and oscp-dev are set up. Much of the setup was done with AI-assisted tooling (Claude Code and Codex) under my direction. I'm studying toward RHCE and OSCP but hold neither certification. <a href="#linux-automation-lab">Linux Automation Lab</a> is in progress on rhce-dev: P01 through P09 of 12 are done, and the rest is still planned. <a href="#penetration-testing-lab">Penetration Testing Lab Practice</a> is published from oscp-dev: Projects 1–7 were completed through 26 December 2026. Full multi-VM Windows AD and OSCP exam preparation remain ongoing.</p>
     <p class="src"><a href="#home-lab">See the home lab →</a></p>
   </details>
 
@@ -576,7 +576,7 @@
       <tr><td>Platform demos</td><td><a href="/demos/">Five fictional client case studies</a></td><td>Portfolio demonstration only. Each page is labelled as a fictional client. Metrics are design targets or simulated illustrations, not paid delivery.</td></tr>
       <tr><td>Agent design</td><td><a href="/service-agent-patterns">Service-agent pattern library</a></td><td>Written analysis; implementation and compliance decisions remain separate.</td></tr>
       <tr><td>Claude API and tool use</td><td><a href="https://github.com/hossainconsulting/portfolio/blob/main/src/index.js">Worker source</a></td><td>Source present; live model, lead delivery and launch controls require verification.</td></tr>
-      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P08 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104, TKT-204, TKT-231, TKT-262 and TKT-288 for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
+      <tr><td>Linux and Ansible</td><td><a href="https://github.com/hossainconsulting/linux-automation-lab">Linux Automation Lab</a></td><td>Self-directed lab, not paid work. P01 through P09 of 12 completed December 2026 as simulated tickets TKT-101 to TKT-104, TKT-204, TKT-231, TKT-262 and TKT-288, and simulated change CHG-0009, for fictional Northside Logistics. RHCE (EX294) is not yet passed.</td></tr>
       <tr><td>Offensive security</td><td><a href="#penetration-testing-lab">Penetration Testing Lab Practice</a></td><td>Self-directed lab, not paid work. Projects 1–7 completed through 26 December 2026 on Kali Linux against localhost targets only. Full multi-VM Windows AD and OSCP exam preparation remain ongoing. OSCP is not claimed. The lab repository is private; sanitised report and evidence are available on request.</td></tr>
     </tbody>
   </table>
@@ -923,7 +923,7 @@
     <p>Red Hat Linux administration projects and practice towards the Red Hat
     Certified Engineer exam. I don't hold the certification. Published work
     from this machine is <a href="#linux-automation-lab">Linux Automation Lab</a>,
-    a self-directed lab: P01 through P08 of 12 are done.</p>
+    a self-directed lab: P01 through P09 of 12 are done.</p>
   </div>
 
   <div class="proj">
@@ -956,7 +956,7 @@
 <section id="infrastructure">
   <h2>Infrastructure</h2>
   <p class="tally">Self-directed Linux and Ansible practice on my own hardware.
-  Not paid client work. Eight ticket-style projects are done; four are still planned.</p>
+  Not paid client work. Nine ticket-style projects are done; three are still planned.</p>
 
   <div class="proj" id="linux-automation-lab">
     <div class="proj-hd">
@@ -1166,11 +1166,43 @@
       the ticket is <code>docs/tickets/TKT-288.md</code>.
     </p>
     <p>
-      Four ticket-style projects are still planned, including monitoring,
+      <strong>P09, completed December 2026 — Monthly security patch window, nightly /etc backups, and fleet health report.</strong>
+      Written as simulated change CHG-0009 for Northside Logistics. This is a
+      scheduled change, written up as a change record rather than an incident
+      ticket. A pre-change report
+      (<code>playbooks/p09-patch-report.yml</code>) listed pending security
+      advisories per node: 654 lines on <code>node1</code>, 644 on
+      <code>node2</code>, and 654 on <code>node3</code>. Offline VirtualBox
+      snapshots <code>pre-chg-0009</code> were taken on all three nodes
+      before the change. A <code>--live</code> snapshot attempt hung and was
+      cancelled; offline snapshots were used instead. Serial security-only
+      patching (<code>playbooks/p09-patch-apply.yml</code>,
+      <code>serial: 1</code>, <code>max_fail_percentage: 0</code>) used
+      <code>needs-restarting -r</code> to reboot only when required and
+      asserted that <code>sshd</code> and <code>firewalld</code> were running
+      before moving on to the next node. The recap was
+      <code>ok=7 changed=3 failed=0</code> on all three nodes, each node
+      needed a reboot, and there were 0 pending advisories afterwards. All
+      nodes now run kernel <code>5.14.0-741.38.1.el9_9</code> (previously
+      <code>5.14.0-687.53.1.el9_8</code>). HAProxy kept serving from
+      <code>node2</code> and <code>node3</code> throughout. The rollback was
+      rehearsed on <code>node2</code>: the patched state was saved as
+      <code>post-chg-0009</code>, <code>pre-chg-0009</code> was restored
+      (old kernel, 644 advisories, no backup, web tier still serving), then
+      the node was rolled forward to <code>post-chg-0009</code> (new kernel,
+      0 advisories). <code>playbooks/p09-ops.yml</code> deployed
+      <code>etc-backup.sh</code> (nightly <code>01:30</code> cron, 14-day
+      retention, a 5.6M archive per node) and <code>health.sh</code> (disk,
+      memory, failed units, load), with health output fetched to the control
+      node. <code>failed_units=0</code> on all nodes. The change record is
+      <code>docs/changes/CHG-0009.md</code>.
+    </p>
+    <p>
+      Three ticket-style projects are still planned, including monitoring,
       CI and containers.
     </p>
     <div class="foot">
-      <span>8 of 12 ticket-style projects</span>
+      <span>9 of 12 ticket-style projects</span>
       <a href="https://github.com/hossainconsulting/linux-automation-lab">repository →</a>
     </div>
   </div>
