@@ -50,4 +50,4 @@ Supporting files: `desktop-card-top.png`, `desktop-p11.png`, `desktop-faq.png`, 
 - A separate browser walkthrough reported one console 404 on a resource load and did not identify the URL. A follow-up Playwright load of the same preview recorded no HTTP 4xx responses.
 - A pre-existing mobile "Planned FDE learning map" table can scroll inside its wrapper. The page, lab card, and Linux evidence table did not overflow. That table was not changed for this task.
 
-Related issue/PR: not yet opened. Commit pending on `cursor/linux-automation-lab-p11-0a98`.
+Related issue/PR: https://github.com/hossainconsulting/portfolio/pull/71 — not merged. Commit `99764b7d18fb6901e0b4dbb244ddb6ba94c83ec0` on `cursor/linux-automation-lab-p11-0a98`.
