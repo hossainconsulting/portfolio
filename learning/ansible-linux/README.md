@@ -24,13 +24,15 @@ grow", TKT-231), P07 ("SELinux and firewalld service outage on port
 8081", TKT-262), P08 ("Nightly cleanup timer, self-healing httpd,
 and persistent logs", TKT-288), P09 ("Monthly security patch
 window, nightly /etc backups, and fleet health report", CHG-0009),
-and P10 ("On-call incident drills with blameless postmortems",
-INC-0001 to INC-0003) were completed in December 2026 as simulated
-tickets, a simulated change record, and simulated incidents for
-Northside Logistics, a fictional company. The runbooks, tickets,
-change records, postmortems and incident updates are in `docs/` in
-that repository. P01 through P10 are 10 of 12 planned ticket-style
-projects. Lab `main` is `ab1e095`.
+P10 ("On-call incident drills with blameless postmortems",
+INC-0001 to INC-0003), and P11 ("CI lint checks and a rootless
+container service", TKT-402) were completed in December 2026 as
+simulated tickets, a simulated change record, and simulated
+incidents for Northside Logistics, a fictional company. The
+runbooks, tickets, change records, postmortems, incident updates,
+CI workflow and container files are in that repository. P01
+through P11 are 11 of 12 planned ticket-style projects. Lab
+`main` is `c7afbb5`.
 
 The portfolio entry is the Infrastructure card on
 [portfolio.hossainconsulting.com](https://portfolio.hossainconsulting.com/#linux-automation-lab).
